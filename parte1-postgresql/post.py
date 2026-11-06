@@ -290,6 +290,44 @@ def listar_leciona():
     except Exception as e:
         print(f"❌ Erro ao listar atribuições: {e}")
 
+
+def atualizar_leciona():
+    print("\n--- [UPDATE] Atualizar Professor da Turma ---")
+
+    id_turma = int(input("ID da Turma: "))
+    mat_antiga = input("Matrícula do Professor Atual: ")
+    mat_nova = input("Matrícula do Novo Professor: ")
+
+    try:
+        with obter_conexao() as conn:
+            with conn.cursor() as cursor:
+                sql = """
+                    UPDATE universidade.leciona
+                    SET mat_professor = %s
+                    WHERE id_turma = %s
+                    AND mat_professor = %s;
+                """
+
+                cursor.execute(
+                    sql, (mat_nova, id_turma, mat_antiga)
+                )
+
+                if cursor.rowcount > 0:
+                    conn.commit()
+                    print("✅ Associação atualizada com sucesso!")
+                else:
+                    print("⚠️ Associação não encontrada.")
+
+    except errors.ForeignKeyViolation:
+        print("❌ Erro: Novo professor não encontrado.")
+
+    except errors.UniqueViolation:
+        print("❌ Erro: Essa associação já existe.")
+
+    except Exception as e:
+        print(f"❌ Erro ao atualizar associação: {e}")
+
+
 def deletar_leciona():
     print("\n--- [DELETE] Removendo Associação (Leciona) ---")
     id_turma = int(input("ID da Turma: "))
@@ -333,7 +371,8 @@ def menu():
         print("------------------------------------------")
         print("13. [CREATE] Vincular Professor a Turma (Leciona)")
         print("14. [READ]   Listar Leciona")
-        print("15. [DELETE] Remover Vinculação Leciona")
+        print("15. [UPDATE] Atualizar Vinculação Leciona")
+        print("16. [DELETE] Remover Vinculação Leciona")
         print("------------------------------------------")
         print("0.  Sair")
         
@@ -353,7 +392,8 @@ def menu():
         elif opcao == "12": deletar_turma()
         elif opcao == "13": criar_leciona()
         elif opcao == "14": listar_leciona()
-        elif opcao == "15": deletar_leciona()
+        elif opcao == "15": atualizar_leciona()
+        elif opcao == "16": deletar_leciona()
         elif opcao == "0":
             print("Encerrando o programa...")
             break
