@@ -114,3 +114,34 @@ usuarios, estudantes, cursos e vinculos.
 - _id: id_horario
 - dia
 - slot
+
+### turmas
+- _id: id_turma
+- cod_disc: referência à coleção disciplinas (obrigatório)
+- numero
+- ano
+- semestre
+
+Restrições:
+- Chave única: (cod_disc, numero, semestre, ano).
+- (ano, semestre) referencia a coleção semestres.
+
+### leciona
+- _id: chave composta (id_turma, mat_professor)
+- id_turma: referência à coleção turmas (obrigatório)
+- mat_professor: referência à coleção professores (obrigatório)
+
+### alocacoes
+- _id: chave composta (id_turma, id_horario)
+- id_turma
+- id_horario
+- id_sala
+
+Restrições:
+- Chave única: (id_horario, id_sala).
+
+### cursa
+- _id: chave composta (mat_estudante, id_turma)
+- mat_estudante: referência à coleção estudantes
+- id_turma: referência à coleção turmas
+- nota
