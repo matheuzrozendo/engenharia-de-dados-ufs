@@ -39,7 +39,7 @@ def criar_usuario():
         with obter_conexao() as conn:
             with conn.cursor() as cursor:
                 sql = """
-                    INSERT INTO universidade.usuario (cpf, nome, data_nascimento, email, telefone, login, senha)
+                    INSERT INTO universidade_completa.usuario (cpf, nome, data_nascimento, email, telefone, login, senha)
                     VALUES (%s, %s, %s, %s, %s, %s, %s);
                 """
                 cursor.execute(sql, (cpf, nome, data_nasc, emails, telefones, login, senha))
@@ -55,7 +55,7 @@ def listar_usuarios():
     try:
         with obter_conexao() as conn:
             with conn.cursor() as cursor:
-                cursor.execute("SELECT cpf, nome, data_nascimento, email, telefone, login FROM universidade.usuario ORDER BY nome;")
+                cursor.execute("SELECT cpf, nome, data_nascimento, email, telefone, login FROM universidade_completa.usuario ORDER BY nome;")
                 rows = cursor.fetchall()
                 if not rows:
                     print("Nenhum usuário encontrado.")
@@ -73,7 +73,7 @@ def atualizar_usuario():
     try:
         with obter_conexao() as conn:
             with conn.cursor() as cursor:
-                sql = "UPDATE universidade.usuario SET nome = %s, login = %s WHERE cpf = %s;"
+                sql = "UPDATE universidade_completa.usuario SET nome = %s, login = %s WHERE cpf = %s;"
                 cursor.execute(sql, (novo_nome, novo_login, cpf))
                 if cursor.rowcount > 0:
                     conn.commit()
@@ -90,7 +90,7 @@ def deletar_usuario():
     try:
         with obter_conexao() as conn:
             with conn.cursor() as cursor:
-                sql = "DELETE FROM universidade.usuario WHERE cpf = %s;"
+                sql = "DELETE FROM universidade_completa.usuario WHERE cpf = %s;"
                 cursor.execute(sql, (cpf,))
                 if cursor.rowcount > 0:
                     conn.commit()
@@ -117,7 +117,7 @@ def criar_professor():
         with obter_conexao() as conn:
             with conn.cursor() as cursor:
                 sql = """
-                    INSERT INTO universidade.professor (mat_professor, cpf, departamento, formacao, data_admissao, tipo_jornada_trabalho, salario)
+                    INSERT INTO universidade_completa.professor (mat_professor, cpf, departamento, formacao, data_admissao, tipo_jornada_trabalho, salario)
                     VALUES (%s, %s, %s, %s, %s, %s, %s);
                 """
                 cursor.execute(sql, (mat, cpf, depto, formacao, data_adm, jornada, salario))
@@ -135,8 +135,8 @@ def listar_professores():
             with conn.cursor() as cursor:
                 sql = """
                     SELECT p.mat_professor, u.nome, p.departamento, p.formacao, p.tipo_jornada_trabalho, p.salario
-                    FROM universidade.professor p
-                    LEFT JOIN universidade.usuario u ON p.cpf = u.cpf;
+                    FROM universidade_completa.professor p
+                    LEFT JOIN universidade_completa.usuario u ON p.cpf = u.cpf;
                 """
                 cursor.execute(sql)
                 for r in cursor.fetchall():
@@ -153,7 +153,7 @@ def atualizar_professor():
     try:
         with obter_conexao() as conn:
             with conn.cursor() as cursor:
-                sql = "UPDATE universidade.professor SET salario = %s, tipo_jornada_trabalho = %s WHERE mat_professor = %s;"
+                sql = "UPDATE universidade_completa.professor SET salario = %s, tipo_jornada_trabalho = %s WHERE mat_professor = %s;"
                 cursor.execute(sql, (novo_salario, nova_jornada, mat))
                 if cursor.rowcount > 0:
                     conn.commit()
@@ -170,7 +170,7 @@ def deletar_professor():
     try:
         with obter_conexao() as conn:
             with conn.cursor() as cursor:
-                sql = "DELETE FROM universidade.professor WHERE mat_professor = %s;"
+                sql = "DELETE FROM universidade_completa.professor WHERE mat_professor = %s;"
                 cursor.execute(sql, (mat,))
                 if cursor.rowcount > 0:
                     conn.commit()
@@ -194,7 +194,7 @@ def criar_turma():
         with obter_conexao() as conn:
             with conn.cursor() as cursor:
                 sql = """
-                    INSERT INTO universidade.turma (cod_disc, numero, ano, semestre)
+                    INSERT INTO universidade_completa.turma (cod_disc, numero, ano, semestre)
                     VALUES (%s, %s, %s, %s) RETURNING id_turma;
                 """
                 cursor.execute(sql, (cod_disc, numero, ano, semestre))
@@ -211,7 +211,7 @@ def listar_turmas():
     try:
         with obter_conexao() as conn:
             with conn.cursor() as cursor:
-                cursor.execute("SELECT id_turma, cod_disc, numero, ano, semestre FROM universidade.turma ORDER BY ano DESC, semestre;")
+                cursor.execute("SELECT id_turma, cod_disc, numero, ano, semestre FROM universidade_completa.turma ORDER BY ano DESC, semestre;")
                 for r in cursor.fetchall():
                     print(f"ID: {r[0]} | Disciplina: {r[1]} | Turma N°: {r[2]} | Período: {r[3]}/{r[4]}")
     except Exception as e:
@@ -225,7 +225,7 @@ def atualizar_turma():
     try:
         with obter_conexao() as conn:
             with conn.cursor() as cursor:
-                sql = "UPDATE universidade.turma SET numero = %s WHERE id_turma = %s;"
+                sql = "UPDATE universidade_completa.turma SET numero = %s WHERE id_turma = %s;"
                 cursor.execute(sql, (novo_numero, id_turma))
                 if cursor.rowcount > 0:
                     conn.commit()
@@ -242,7 +242,7 @@ def deletar_turma():
     try:
         with obter_conexao() as conn:
             with conn.cursor() as cursor:
-                sql = "DELETE FROM universidade.turma WHERE id_turma = %s;"
+                sql = "DELETE FROM universidade_completa.turma WHERE id_turma = %s;"
                 cursor.execute(sql, (id_turma,))
                 if cursor.rowcount > 0:
                     conn.commit()
@@ -263,7 +263,7 @@ def criar_leciona():
     try:
         with obter_conexao() as conn:
             with conn.cursor() as cursor:
-                sql = "INSERT INTO universidade.leciona (id_turma, mat_professor) VALUES (%s, %s);"
+                sql = "INSERT INTO universidade_completa.leciona (id_turma, mat_professor) VALUES (%s, %s);"
                 cursor.execute(sql, (id_turma, mat_professor))
                 conn.commit()
                 print("✅ Associação cadastrada com sucesso!")
@@ -279,10 +279,10 @@ def listar_leciona():
             with conn.cursor() as cursor:
                 sql = """
                     SELECT l.id_turma, t.cod_disc, l.mat_professor, u.nome
-                    FROM universidade.leciona l
-                    JOIN universidade.turma t ON l.id_turma = t.id_turma
-                    JOIN universidade.professor p ON l.mat_professor = p.mat_professor
-                    JOIN universidade.usuario u ON p.cpf = u.cpf;
+                    FROM universidade_completa.leciona l
+                    JOIN universidade_completa.turma t ON l.id_turma = t.id_turma
+                    JOIN universidade_completa.professor p ON l.mat_professor = p.mat_professor
+                    JOIN universidade_completa.usuario u ON p.cpf = u.cpf;
                 """
                 cursor.execute(sql)
                 for r in cursor.fetchall():
@@ -302,7 +302,7 @@ def atualizar_leciona():
         with obter_conexao() as conn:
             with conn.cursor() as cursor:
                 sql = """
-                    UPDATE universidade.leciona
+                    UPDATE universidade_completa.leciona
                     SET mat_professor = %s
                     WHERE id_turma = %s
                     AND mat_professor = %s;
@@ -336,7 +336,7 @@ def deletar_leciona():
     try:
         with obter_conexao() as conn:
             with conn.cursor() as cursor:
-                sql = "DELETE FROM universidade.leciona WHERE id_turma = %s AND mat_professor = %s;"
+                sql = "DELETE FROM universidade_completa.leciona WHERE id_turma = %s AND mat_professor = %s;"
                 cursor.execute(sql, (id_turma, mat_professor))
                 if cursor.rowcount > 0:
                     conn.commit()
