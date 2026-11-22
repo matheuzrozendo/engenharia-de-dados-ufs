@@ -54,14 +54,28 @@ PostgreSQL e a futura integração usando Apache Hop.
 
 ## 4. Operações CRUD
 
-Serão implementadas as operações:
+Execute `python parte2-mongodb/crud.py` na raiz do projeto com
+`pymongo`, `python-dotenv` e a variável `MONGO_URI` configurados.
+O menu oferece as operações:
 - CREATE: inserir documentos.
 - READ: consultar documentos.
 - UPDATE: atualizar documentos.
 - DELETE: excluir documentos.
 
-As quatro operações serão implementadas para
-usuarios, estudantes, cursos e vinculos.
+As quatro operações estão disponíveis para usuarios, estudantes, cursos e vinculos.
+Para demonstrá-las, cadastre um usuário e um curso. Cadastre um estudante
+usando o CPF do usuário e um vínculo usando a matrícula e o ID do curso.
+Liste os vínculos, altere o status de um vínculo e liste novamente. Exclua
+o vínculo e confira a listagem. Repita as operações para as demais entidades.
+
+O CPF e a matrícula identificam usuários e estudantes. Cursos e vínculos
+recebem IDs inteiros gerados pelo programa. As chaves são imutáveis no menu.
+A coleção auxiliar `_controle_crud` guarda os contadores e coordena as
+transações concorrentes do programa. O menu valida campos obrigatórios,
+domínios, valores únicos e existência de referências. Na exclusão, aplica
+as regras do SQL aos documentos dependentes dentro da mesma transação.
+Por exemplo, excluir um curso define como nula a referência nos vínculos.
+Essas verificações da aplicação se aplicam às escritas feitas pelo menu.
 
 ## 5. Demais coleções
 
