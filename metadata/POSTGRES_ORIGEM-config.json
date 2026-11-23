@@ -1,0 +1,29 @@
+{
+  "variables" : [
+    {
+      "name" : "POSTGRES_ORIGEM_HOSTNAME",
+      "value" : "${POSTGRES_ORIGEM_HOSTNAME}",
+      "description" : "seu-rds.us-east-1.rds.amazonaws.com (ou localhost)"
+    },
+    {
+      "name" : "POSTGRES_ORIGEM_PORT",
+      "value" : "${POSTGRES_ORIGEM_PORT}",
+      "description" : "5432"
+    },
+    {
+      "name" : "POSTGRES_ORIGEM_DATABASE",
+      "value" : "${POSTGRES_ORIGEM_DATABASE}",
+      "description" : "nome_do_banco_parte1"
+    },
+    {
+      "name" : "POSTGRES_ORIGEM_USERNAME",
+      "value" : "${POSTGRES_ORIGEM_USERNAME}",
+      "description" : "usuario_etl"
+    },
+    {
+      "name" : "POSTGRES_ORIGEM_PASSWORD",
+      "value" : "${POSTGRES_ORIGEM_PASSWORD}",
+      "description" : "sua_senha_origem"
+    }
+  ]
+}

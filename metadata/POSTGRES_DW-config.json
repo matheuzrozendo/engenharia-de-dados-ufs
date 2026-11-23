@@ -1,0 +1,29 @@
+{
+  "variables" : [
+    {
+      "name" : "POSTGRES_DW_HOSTNAME",
+      "value" : "${POSTGRES_DW_HOSTNAME}",
+      "description" : "seu-rds.us-east-1.rds.amazonaws.com"
+    },
+    {
+      "name" : "POSTGRES_DW_PORT",
+      "value" : "${POSTGRES_DW_PORT}",
+      "description" : "5432"
+    },
+    {
+      "name" : "POSTGRES_DW_DATABASE",
+      "value" : "${POSTGRES_DW_DATABASE}",
+      "description" : "dw_ufs"
+    },
+    {
+      "name" : "POSTGRES_DW_USERNAME",
+      "value" : "${POSTGRES_DW_USERNAME}",
+      "description" : "usuario_etl"
+    },
+    {
+      "name" : "POSTGRES_DW_PASSWORD",
+      "value" : "${POSTGRES_DW_PASSWORD}",
+      "description" : "usuario_etl"
+    }
+  ]
+}
