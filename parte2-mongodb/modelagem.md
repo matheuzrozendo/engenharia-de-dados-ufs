@@ -159,3 +159,35 @@ Restrições:
 - mat_estudante: referência à coleção estudantes
 - id_turma: referência à coleção turmas
 - nota
+
+## 6. Aplicação e conferência das restrições
+
+Na raiz do projeto, execute `python parte2-mongodb/inicializar_mongo.py` para
+instalar as regras. Para apenas conferir os documentos, as referências, os
+validadores e os índices, use `python parte2-mongodb/inicializar_mongo.py --verificar`.
+O inicializador verifica os dados existentes antes de alterar os metadados.
+Uma incompatibilidade identifica a coleção a revisar. A execução pode ser repetida.
+
+O arquivo `regras.py` define os domínios das 16 coleções. Os validadores
+do MongoDB exigem os campos obrigatórios, conferem tipos, tamanhos, enumerações
+e intervalos e rejeitam atributos desconhecidos. Datas SQL são representadas
+à meia-noite UTC. O campo `data_fom` conserva a grafia do SQL original.
+Uma disciplina admite créditos de 1 a 11 e um orçamento informado deve ser positivo.
+
+Para chaves simples, o identificador SQL é o próprio `_id`. Nas cinco chaves
+compostas, `_id` é um documento com os mesmos campos, valores e ordem de
+`CHAVES_COMPOSTAS`. Por exemplo, um semestre tem
+`{"_id": {"ano": 2024, "semestre": 1}, "ano": 2024, "semestre": 1}`.
+Os índices únicos adicionais cobrem o login de usuário, o CPF em cada uma das
+coleções de professores e estudantes e as combinações únicas de cursos, turmas
+e alocações. Eles só incluem registros com todos os componentes preenchidos,
+preservando o tratamento de NULL do PostgreSQL.
+
+O MongoDB valida o conteúdo de cada documento e a unicidade dos índices.
+Para referências entre coleções, o CRUD chama `validar_referencias` dentro da
+transação de escrita. Escritas diretas no Atlas podem criar referências órfãs.
+O futuro importador deve validar o conjunto carregado na mesma transação antes
+do commit, inclusive ciclos como professor/departamento, e coordenar as escritas
+com o CRUD pelo registro de controle. A auditoria do inicializador também detecta
+referências órfãs já gravadas. O SQL de origem declara para alocações a chave
+primária composta e a combinação única de horário/sala, sem declarar FKs.

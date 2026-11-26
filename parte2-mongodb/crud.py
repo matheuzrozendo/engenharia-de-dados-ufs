@@ -10,6 +10,8 @@ from dotenv import load_dotenv
 from pymongo import MongoClient, ReturnDocument
 from pymongo.errors import DuplicateKeyError, PyMongoError
 
+from regras import GRAUS, NIVEIS, OBRIGATORIOS, STATUS, TURNOS, UNICOS, validar_referencias
+
 
 def inteiro(valor):
     numero = int(valor)
@@ -61,17 +63,11 @@ CAMPOS = {
     "usuarios": {"nome": texto(100), "data_nascimento": data, "email": lista,
                  "telefone": lista, "login": texto(45), "senha": texto(32)},
     "estudantes": {"cpf": cpf, "MC": media, "ano_ingresso": inteiro},
-    "cursos": {"nome": texto(100), "grau": opcoes("Bacharelado", "Licenciatura Plena"),
-               "turno": opcoes("Matutino", "Vespertino", "Noturno", "Turno Indefinido"),
-               "campus": texto(100), "nivel": opcoes("Graduação", "Mestrado", "Doutorado", "Lato")},
+    "cursos": {"nome": texto(100), "grau": opcoes(*GRAUS), "turno": opcoes(*TURNOS),
+               "campus": texto(100), "nivel": opcoes(*NIVEIS)},
     "vinculos": {"mat_estudante": texto(7), "curso": inteiro, "data_entrada": data,
-                 "status": opcoes("Ativo", "Cancelada", "Formando", "Graduado"), "data_saida": data},
+                 "status": opcoes(*STATUS), "data_saida": data},
 }
-OBRIGATORIOS = {"usuarios": ("nome",), "cursos": ("nome", "turno")}
-REFERENCIAS = {"estudantes": {"cpf": "usuarios"},
-               "vinculos": {"mat_estudante": "estudantes", "curso": "cursos"}}
-UNICOS = {"usuarios": ("login",), "estudantes": ("cpf",),
-          "cursos": ("nome", "turno", "campus", "nivel")}
 
 
 def gravar(banco, sessao, entidade, acao, chave, campos):
@@ -101,10 +97,7 @@ def gravar(banco, sessao, entidade, acao, chave, campos):
     for campo in OBRIGATORIOS.get(entidade, ()):
         if documento.get(campo) is None:
             raise ValueError(f"{campo} é obrigatório.")
-    for campo, destino in REFERENCIAS.get(entidade, {}).items():
-        valor = documento.get(campo)
-        if valor is not None and not banco[destino].find_one({"_id": valor}, {"_id": 1}, session=sessao):
-            raise ValueError(f"{campo}: registro inexistente em {destino}.")
+    validar_referencias(banco, entidade, documento, sessao)
     unicos = UNICOS.get(entidade, ())
     if unicos and all(documento.get(c) is not None for c in unicos):
         consulta = {c: documento[c] for c in unicos}
