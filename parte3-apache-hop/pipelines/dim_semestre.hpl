@@ -11,17 +11,25 @@
     <created_user>-</created_user>
     <modified_user>-</modified_user>
     <created_date>2026/11/20 16:10:34.795</created_date>
-    <modified_date>2026/11/20 22:04:49.630</modified_date>
+    <modified_date>2026/11/26 15:08:30.303</modified_date>
     <created_hop_version/>
     <modified_hop_version>2.20.0</modified_hop_version>
   </info>
   <transform>
     <type>TableInput</type>
     <name>Table input</name>
-    <sql>SELECT &lt;values> FROM &lt;table name> WHERE &lt;conditions></sql>
+    <sql>SELECT
+ROW_NUMBER() OVER (ORDER BY ano, semestre)::integer AS sk_semestre_gerada
+, ano
+, semestre AS periodo
+FROM universidade_completa.semestre
+</sql>
     <limit>0</limit>
     <execute_each_row>N</execute_each_row>
     <variables_active>N</variables_active>
+    <connection>postgres_origem</connection>
+    <lookup/>
+    <sql_from_file/>
     <use_named_parameters>Y</use_named_parameters>
     <specify_fields>N</specify_fields>
     <validate_specified_fields>N</validate_specified_fields>
@@ -68,6 +76,24 @@
     <type>SelectValues</type>
     <name>Select values</name>
     <fields>
+      <field>
+        <name>sk_semestre_gerada</name>
+        <rename/>
+        <length>-2</length>
+        <precision>-2</precision>
+      </field>
+      <field>
+        <name>ano</name>
+        <rename/>
+        <length>-2</length>
+        <precision>-2</precision>
+      </field>
+      <field>
+        <name>periodo</name>
+        <rename/>
+        <length>-2</length>
+        <precision>-2</precision>
+      </field>
       <select_unspecified>N</select_unspecified>
     </fields>
     <distribute>Y</distribute>
@@ -154,12 +180,31 @@
   <transform>
     <type>SortRows</type>
     <name>Sort rows</name>
-    <fields/>
+    <fields>
+      <field>
+        <name>ano</name>
+        <ascending>Y</ascending>
+        <case_sensitive>N</case_sensitive>
+        <collator_enabled>N</collator_enabled>
+        <collator_strength>0</collator_strength>
+        <presorted>N</presorted>
+      </field>
+      <field>
+        <name>periodo</name>
+        <ascending>Y</ascending>
+        <case_sensitive>N</case_sensitive>
+        <collator_enabled>N</collator_enabled>
+        <collator_strength>0</collator_strength>
+        <presorted>N</presorted>
+      </field>
+    </fields>
     <directory>${java.io.tmpdir}</directory>
     <sort_prefix>out</sort_prefix>
     <sort_size>1000000</sort_size>
+    <free_memory/>
     <unique_rows>N</unique_rows>
     <compress>N</compress>
+    <compress_variables/>
     <distribute>Y</distribute>
     <copies>1</copies>
     <GUI>
@@ -177,8 +222,18 @@
     <name>Unique rows</name>
     <count_rows>N</count_rows>
     <count_field/>
-    <fields/>
+    <fields>
+      <field>
+        <name>ano</name>
+        <case_insensitive>N</case_insensitive>
+      </field>
+      <field>
+        <name>periodo</name>
+        <case_insensitive>N</case_insensitive>
+      </field>
+    </fields>
     <reject_duplicate_row>N</reject_duplicate_row>
+    <error_description/>
     <distribute>Y</distribute>
     <copies>1</copies>
     <GUI>
@@ -194,35 +249,47 @@
   <transform>
     <type>DimensionLookup</type>
     <name>Dimension lookup/update</name>
-    <schema/>
-    <table>dim table name</table>
-    <connection/>
+    <schema>dw</schema>
+    <table>dim_semestre</table>
+    <connection>postgres_dw</connection>
     <update>Y</update>
     <fields>
+      <key>
+        <name>ano</name>
+        <lookup>ano</lookup>
+      </key>
+      <key>
+        <name>periodo</name>
+        <lookup>periodo</lookup>
+      </key>
       <date>
         <name/>
         <from>date_from</from>
         <to>date_to</to>
       </date>
       <return>
-        <name/>
+        <name>sk_semestre</name>
         <rename/>
+        <creation_method>field</creation_method>
         <version>version</version>
       </return>
     </fields>
+    <sequence/>
+    <tkSourceField>sk_semestre_gerada</tkSourceField>
     <commit>100</commit>
     <useBatch>N</useBatch>
     <min_year>1900</min_year>
     <max_year>2199</max_year>
-    <cache_size>5000</cache_size>
+    <cache_size>-1</cache_size>
     <use_start_date_alternative>N</use_start_date_alternative>
+    <start_date_field_name/>
     <preload_cache>N</preload_cache>
     <ignore_zero_length_validity>N</ignore_zero_length_validity>
-    <unknown_row_check_disabled>N</unknown_row_check_disabled>
+    <unknown_row_check_disabled>Y</unknown_row_check_disabled>
     <distribute>Y</distribute>
     <copies>1</copies>
     <GUI>
-      <xloc>960</xloc>
+      <xloc>992</xloc>
       <yloc>320</yloc>
     </GUI>
     <partitioning>
@@ -279,7 +346,7 @@
     <hop>
       <from>JSON input</from>
       <to>Select values 3</to>
-      <enabled>Y</enabled>
+      <enabled>N</enabled>
     </hop>
     <hop>
       <from>Sort rows</from>
@@ -294,17 +361,17 @@
     <hop>
       <from>CSV file input</from>
       <to>Filter rows</to>
-      <enabled>Y</enabled>
+      <enabled>N</enabled>
     </hop>
     <hop>
       <from>Filter rows</from>
       <to>Select values 2</to>
-      <enabled>Y</enabled>
+      <enabled>N</enabled>
     </hop>
     <hop>
       <from>Select values 2</from>
       <to>Dummy (do nothing) 2</to>
-      <enabled>Y</enabled>
+      <enabled>N</enabled>
     </hop>
     <hop>
       <from>Dummy (do nothing) 2</from>
@@ -314,7 +381,7 @@
     <hop>
       <from>Select values 3</from>
       <to>Dummy (do nothing) 2</to>
-      <enabled>Y</enabled>
+      <enabled>N</enabled>
     </hop>
     <hop>
       <from>Select values</from>

@@ -11,17 +11,44 @@
     <created_user>-</created_user>
     <modified_user>-</modified_user>
     <created_date>2026/11/20 16:10:40.376</created_date>
-    <modified_date>2026/11/20 17:58:13.075</modified_date>
+    <modified_date>2026/11/26 16:06:19.183</modified_date>
     <created_hop_version/>
     <modified_hop_version>2.20.0</modified_hop_version>
   </info>
   <transform>
     <type>TableInput</type>
     <name>Table input</name>
-    <sql>SELECT &lt;values> FROM &lt;table name> WHERE &lt;conditions></sql>
+    <sql>WITH metricas_turma AS (
+    SELECT
+        id_turma,
+        COUNT(mat_estudante)::integer AS qtd_matriculados,
+        COALESCE(ROUND(AVG(nota)::numeric, 2), 0.00) AS media_notas,
+        COUNT(CASE WHEN nota >= 5.0 THEN 1 END)::integer AS qtd_aprovados,
+        COUNT(CASE WHEN nota &lt; 5.0 THEN 1 END)::integer AS qtd_reprovados
+    FROM universidade_completa.cursa
+    GROUP BY id_turma
+)
+SELECT
+    COALESCE(l.mat_professor, 'N/I') AS mat_professor,
+    t.cod_disc,
+    COALESCE(d.depto_responsavel, 'N/I') AS cod_depto,
+    t.ano::integer AS ano,
+    t.semestre::integer AS periodo,
+    COALESCE(m.qtd_matriculados, 0) AS qtd_matriculados,
+    COALESCE(m.media_notas, 0.00) AS media_notas,
+    COALESCE(m.qtd_aprovados, 0) AS qtd_aprovados,
+    COALESCE(m.qtd_reprovados, 0) AS qtd_reprovados
+FROM universidade_completa.turma t
+LEFT JOIN universidade_completa.leciona l ON t.id_turma = l.id_turma
+LEFT JOIN universidade_completa.disciplina d ON t.cod_disc = d.cod_disc
+LEFT JOIN metricas_turma m ON t.id_turma = m.id_turma;
+</sql>
     <limit>0</limit>
     <execute_each_row>N</execute_each_row>
     <variables_active>N</variables_active>
+    <connection>postgres_origem</connection>
+    <lookup/>
+    <sql_from_file/>
     <use_named_parameters>Y</use_named_parameters>
     <specify_fields>N</specify_fields>
     <validate_specified_fields>N</validate_specified_fields>
@@ -68,6 +95,60 @@
     <type>SelectValues</type>
     <name>Select values</name>
     <fields>
+      <field>
+        <name>mat_professor</name>
+        <rename/>
+        <length>-2</length>
+        <precision>-2</precision>
+      </field>
+      <field>
+        <name>cod_disc</name>
+        <rename/>
+        <length>-2</length>
+        <precision>-2</precision>
+      </field>
+      <field>
+        <name>cod_depto</name>
+        <rename/>
+        <length>-2</length>
+        <precision>-2</precision>
+      </field>
+      <field>
+        <name>ano</name>
+        <rename/>
+        <length>-2</length>
+        <precision>-2</precision>
+      </field>
+      <field>
+        <name>periodo</name>
+        <rename/>
+        <length>-2</length>
+        <precision>-2</precision>
+      </field>
+      <field>
+        <name>qtd_matriculados</name>
+        <rename/>
+        <length>-2</length>
+        <precision>-2</precision>
+      </field>
+      <field>
+        <name>media_notas</name>
+        <rename/>
+        <length>-2</length>
+        <precision>-2</precision>
+      </field>
+      <field>
+        <name>qtd_aprovados</name>
+        <rename/>
+        <length>-2</length>
+        <precision>-2</precision>
+      </field>
+      <field>
+        <name>qtd_reprovados</name>
+        <rename/>
+        <length>-2</length>
+        <precision>-2</precision>
+      </field>
       <select_unspecified>N</select_unspecified>
     </fields>
     <distribute>Y</distribute>
@@ -169,10 +250,27 @@
   <transform>
     <type>DBLookup</type>
     <name>Database lookup</name>
+    <connection>postgres_dw</connection>
     <cache>N</cache>
     <cache_size>0</cache_size>
     <cache_load_all>N</cache_load_all>
     <lookup>
+      <schema>dw</schema>
+      <table>dim_departamento</table>
+      <key>
+        <name>cod_depto</name>
+        <name2/>
+        <condition>=</condition>
+        <field>codigo</field>
+      </key>
+      <value>
+        <name>sk_departamento</name>
+        <rename/>
+        <default>0</default>
+        <type>Integer</type>
+        <trim_type>none</trim_type>
+      </value>
+      <orderby/>
       <fail_on_multiple>N</fail_on_multiple>
       <eat_row_on_failure>N</eat_row_on_failure>
     </lookup>
@@ -191,7 +289,9 @@
   <transform>
     <type>TableOutput</type>
     <name>Table output</name>
-    <table/>
+    <connection>postgres_dw</connection>
+    <schema>dw</schema>
+    <table>fato_turma</table>
     <commit>1000</commit>
     <truncate>N</truncate>
     <only_when_have_rows>N</only_when_have_rows>
@@ -205,6 +305,7 @@
     <tablename_field/>
     <tablename_in_table>Y</tablename_in_table>
     <return_keys>N</return_keys>
+    <return_field/>
     <specify_fields>N</specify_fields>
     <auto_update_table_structure>N</auto_update_table_structure>
     <always_drop_and_recreate>N</always_drop_and_recreate>
@@ -255,7 +356,7 @@
     <distribute>Y</distribute>
     <copies>1</copies>
     <GUI>
-      <xloc>400</xloc>
+      <xloc>416</xloc>
       <yloc>320</yloc>
     </GUI>
     <partitioning>
@@ -267,16 +368,59 @@
   <transform>
     <type>SortRows</type>
     <name>Sort rows</name>
-    <fields/>
+    <fields>
+      <field>
+        <name>mat_professor</name>
+        <ascending>Y</ascending>
+        <case_sensitive>N</case_sensitive>
+        <collator_enabled>N</collator_enabled>
+        <collator_strength>0</collator_strength>
+        <presorted>N</presorted>
+      </field>
+      <field>
+        <name>cod_disc</name>
+        <ascending>Y</ascending>
+        <case_sensitive>N</case_sensitive>
+        <collator_enabled>N</collator_enabled>
+        <collator_strength>0</collator_strength>
+        <presorted>N</presorted>
+      </field>
+      <field>
+        <name>cod_depto</name>
+        <ascending>Y</ascending>
+        <case_sensitive>N</case_sensitive>
+        <collator_enabled>N</collator_enabled>
+        <collator_strength>0</collator_strength>
+        <presorted>N</presorted>
+      </field>
+      <field>
+        <name>ano</name>
+        <ascending>Y</ascending>
+        <case_sensitive>N</case_sensitive>
+        <collator_enabled>N</collator_enabled>
+        <collator_strength>0</collator_strength>
+        <presorted>N</presorted>
+      </field>
+      <field>
+        <name>periodo</name>
+        <ascending>Y</ascending>
+        <case_sensitive>N</case_sensitive>
+        <collator_enabled>N</collator_enabled>
+        <collator_strength>0</collator_strength>
+        <presorted>N</presorted>
+      </field>
+    </fields>
     <directory>${java.io.tmpdir}</directory>
     <sort_prefix>out</sort_prefix>
     <sort_size>1000000</sort_size>
+    <free_memory/>
     <unique_rows>N</unique_rows>
     <compress>N</compress>
+    <compress_variables/>
     <distribute>Y</distribute>
     <copies>1</copies>
     <GUI>
-      <xloc>784</xloc>
+      <xloc>688</xloc>
       <yloc>320</yloc>
     </GUI>
     <partitioning>
@@ -295,7 +439,7 @@
     <distribute>Y</distribute>
     <copies>1</copies>
     <GUI>
-      <xloc>688</xloc>
+      <xloc>784</xloc>
       <yloc>320</yloc>
     </GUI>
     <partitioning>
@@ -307,13 +451,26 @@
   <transform>
     <type>DBLookup</type>
     <name>Database lookup 3</name>
-    <connection/>
+    <connection>postgres_dw</connection>
     <cache>N</cache>
     <cache_size>0</cache_size>
     <cache_load_all>N</cache_load_all>
     <lookup>
-      <schema/>
-      <table/>
+      <schema>dw</schema>
+      <table>dim_professor</table>
+      <key>
+        <name>mat_professor</name>
+        <name2/>
+        <condition>=</condition>
+        <field>mat_professor</field>
+      </key>
+      <value>
+        <name>sk_professor</name>
+        <rename/>
+        <default>0</default>
+        <type>Integer</type>
+        <trim_type>none</trim_type>
+      </value>
       <orderby/>
       <fail_on_multiple>N</fail_on_multiple>
       <eat_row_on_failure>N</eat_row_on_failure>
@@ -321,7 +478,7 @@
     <distribute>Y</distribute>
     <copies>1</copies>
     <GUI>
-      <xloc>960</xloc>
+      <xloc>944</xloc>
       <yloc>320</yloc>
     </GUI>
     <partitioning>
@@ -333,13 +490,26 @@
   <transform>
     <type>DBLookup</type>
     <name>Database lookup 2 </name>
-    <connection/>
+    <connection>postgres_dw</connection>
     <cache>N</cache>
     <cache_size>0</cache_size>
     <cache_load_all>N</cache_load_all>
     <lookup>
-      <schema/>
-      <table/>
+      <schema>dw</schema>
+      <table>dim_disciplina</table>
+      <key>
+        <name>cod_disc</name>
+        <name2/>
+        <condition>=</condition>
+        <field>codigo</field>
+      </key>
+      <value>
+        <name>sk_disciplina</name>
+        <rename/>
+        <default>0</default>
+        <type>Integer</type>
+        <trim_type>none</trim_type>
+      </value>
       <orderby/>
       <fail_on_multiple>N</fail_on_multiple>
       <eat_row_on_failure>N</eat_row_on_failure>
@@ -359,13 +529,32 @@
   <transform>
     <type>DBLookup</type>
     <name>Database lookup 4</name>
-    <connection/>
+    <connection>postgres_dw</connection>
     <cache>N</cache>
     <cache_size>0</cache_size>
     <cache_load_all>N</cache_load_all>
     <lookup>
-      <schema/>
-      <table/>
+      <schema>dw</schema>
+      <table>dim_semestre</table>
+      <key>
+        <name>ano</name>
+        <name2/>
+        <condition>=</condition>
+        <field>ano</field>
+      </key>
+      <key>
+        <name>periodo</name>
+        <name2/>
+        <condition>=</condition>
+        <field>periodo</field>
+      </key>
+      <value>
+        <name>sk_semestre</name>
+        <rename/>
+        <default>0</default>
+        <type>Integer</type>
+        <trim_type>none</trim_type>
+      </value>
       <orderby/>
       <fail_on_multiple>N</fail_on_multiple>
       <eat_row_on_failure>N</eat_row_on_failure>
@@ -386,6 +575,54 @@
     <type>SelectValues</type>
     <name>Select values 4</name>
     <fields>
+      <field>
+        <name>sk_professor</name>
+        <rename/>
+        <length>-2</length>
+        <precision>-2</precision>
+      </field>
+      <field>
+        <name>sk_disciplina</name>
+        <rename/>
+        <length>-2</length>
+        <precision>-2</precision>
+      </field>
+      <field>
+        <name>sk_departamento</name>
+        <rename/>
+        <length>-2</length>
+        <precision>-2</precision>
+      </field>
+      <field>
+        <name>sk_semestre</name>
+        <rename/>
+        <length>-2</length>
+        <precision>-2</precision>
+      </field>
+      <field>
+        <name>qtd_matriculados</name>
+        <rename/>
+        <length>-2</length>
+        <precision>-2</precision>
+      </field>
+      <field>
+        <name>media_notas</name>
+        <rename/>
+        <length>-2</length>
+        <precision>-2</precision>
+      </field>
+      <field>
+        <name>qtd_aprovados</name>
+        <rename/>
+        <length>-2</length>
+        <precision>-2</precision>
+      </field>
+      <field>
+        <name>qtd_reprovados</name>
+        <rename/>
+        <length>-2</length>
+        <precision>-2</precision>
+      </field>
       <select_unspecified>N</select_unspecified>
     </fields>
     <distribute>Y</distribute>
@@ -409,7 +646,7 @@
     <hop>
       <from>JSON input</from>
       <to>Select values 3</to>
-      <enabled>Y</enabled>
+      <enabled>N</enabled>
     </hop>
     <hop>
       <from>Select values</from>
@@ -419,42 +656,27 @@
     <hop>
       <from>Select values 3</from>
       <to>Dummy (do nothing)</to>
-      <enabled>Y</enabled>
+      <enabled>N</enabled>
     </hop>
     <hop>
       <from>CSV file input</from>
       <to>Filter rows</to>
-      <enabled>Y</enabled>
+      <enabled>N</enabled>
     </hop>
     <hop>
       <from>Filter rows</from>
       <to>Select values 2</to>
-      <enabled>Y</enabled>
+      <enabled>N</enabled>
     </hop>
     <hop>
       <from>Select values 2</from>
       <to>Add constants</to>
-      <enabled>Y</enabled>
+      <enabled>N</enabled>
     </hop>
     <hop>
       <from>Add constants</from>
       <to>Dummy (do nothing)</to>
-      <enabled>Y</enabled>
-    </hop>
-    <hop>
-      <from>Dummy (do nothing)</from>
-      <to>Unique rows</to>
-      <enabled>Y</enabled>
-    </hop>
-    <hop>
-      <from>Unique rows</from>
-      <to>Sort rows</to>
-      <enabled>Y</enabled>
-    </hop>
-    <hop>
-      <from>Sort rows</from>
-      <to>Database lookup</to>
-      <enabled>Y</enabled>
+      <enabled>N</enabled>
     </hop>
     <hop>
       <from>Database lookup</from>
@@ -479,6 +701,21 @@
     <hop>
       <from>Select values 4</from>
       <to>Table output</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Dummy (do nothing)</from>
+      <to>Sort rows</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Sort rows</from>
+      <to>Unique rows</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Unique rows</from>
+      <to>Database lookup</to>
       <enabled>Y</enabled>
     </hop>
   </order>

@@ -11,17 +11,27 @@
     <created_user>-</created_user>
     <modified_user>-</modified_user>
     <created_date>2026/11/20 16:10:29.474</created_date>
-    <modified_date>2026/11/20 22:04:51.363</modified_date>
+    <modified_date>2026/11/26 14:38:40.610</modified_date>
     <created_hop_version/>
     <modified_hop_version>2.20.0</modified_hop_version>
   </info>
   <transform>
     <type>TableInput</type>
     <name>Table input</name>
-    <sql>SELECT &lt;values> FROM &lt;table name> WHERE &lt;conditions></sql>
+    <sql>SELECT
+    ROW_NUMBER() OVER (ORDER BY disc.cod_disc)::integer AS sk_disciplina_gerada,
+    disc.cod_disc AS codigo,
+    disc.nome,
+    dep.nome AS departamento_responsavel,
+    disc.creditos AS cr_total
+FROM universidade_completa.disciplina disc
+LEFT JOIN universidade_completa.departamento dep ON disc.depto_responsavel = dep.cod_depto;</sql>
     <limit>0</limit>
     <execute_each_row>N</execute_each_row>
     <variables_active>N</variables_active>
+    <connection>postgres_origem</connection>
+    <lookup/>
+    <sql_from_file/>
     <use_named_parameters>Y</use_named_parameters>
     <specify_fields>N</specify_fields>
     <validate_specified_fields>N</validate_specified_fields>
@@ -68,6 +78,36 @@
     <type>SelectValues</type>
     <name>Select values</name>
     <fields>
+      <field>
+        <name>codigo</name>
+        <rename/>
+        <length>-2</length>
+        <precision>-2</precision>
+      </field>
+      <field>
+        <name>nome</name>
+        <rename/>
+        <length>-2</length>
+        <precision>-2</precision>
+      </field>
+      <field>
+        <name>departamento_responsavel</name>
+        <rename/>
+        <length>-2</length>
+        <precision>-2</precision>
+      </field>
+      <field>
+        <name>cr_total</name>
+        <rename/>
+        <length>-2</length>
+        <precision>-2</precision>
+      </field>
+      <field>
+        <name>sk_disciplina_gerada</name>
+        <rename/>
+        <length>-2</length>
+        <precision>-2</precision>
+      </field>
       <select_unspecified>N</select_unspecified>
     </fields>
     <distribute>Y</distribute>
@@ -169,7 +209,47 @@
   <transform>
     <type>StringOperations</type>
     <name>String operations</name>
-    <fields/>
+    <fields>
+      <field>
+        <in_stream_name>codigo</in_stream_name>
+        <out_stream_name/>
+        <trim_type>both</trim_type>
+        <lower_upper>upper</lower_upper>
+        <init_cap>no</init_cap>
+        <mask_xml>none</mask_xml>
+        <digits>none</digits>
+        <remove_special_characters>none</remove_special_characters>
+        <padding_type>none</padding_type>
+        <pad_len/>
+        <pad_char/>
+      </field>
+      <field>
+        <in_stream_name>nome</in_stream_name>
+        <out_stream_name/>
+        <trim_type>both</trim_type>
+        <lower_upper>upper</lower_upper>
+        <init_cap>no</init_cap>
+        <mask_xml>none</mask_xml>
+        <digits>none</digits>
+        <remove_special_characters>none</remove_special_characters>
+        <padding_type>none</padding_type>
+        <pad_len/>
+        <pad_char/>
+      </field>
+      <field>
+        <in_stream_name>departamento_responsavel</in_stream_name>
+        <out_stream_name/>
+        <trim_type>both</trim_type>
+        <lower_upper>upper</lower_upper>
+        <init_cap>no</init_cap>
+        <mask_xml>none</mask_xml>
+        <digits>none</digits>
+        <remove_special_characters>none</remove_special_characters>
+        <padding_type>none</padding_type>
+        <pad_len/>
+        <pad_char/>
+      </field>
+    </fields>
     <distribute>Y</distribute>
     <copies>1</copies>
     <GUI>
@@ -185,12 +265,23 @@
   <transform>
     <type>SortRows</type>
     <name>Sort rows</name>
-    <fields/>
+    <fields>
+      <field>
+        <name>codigo</name>
+        <ascending>Y</ascending>
+        <case_sensitive>N</case_sensitive>
+        <collator_enabled>N</collator_enabled>
+        <collator_strength>0</collator_strength>
+        <presorted>N</presorted>
+      </field>
+    </fields>
     <directory>${java.io.tmpdir}</directory>
     <sort_prefix>out</sort_prefix>
     <sort_size>1000000</sort_size>
+    <free_memory/>
     <unique_rows>N</unique_rows>
     <compress>N</compress>
+    <compress_variables/>
     <distribute>Y</distribute>
     <copies>1</copies>
     <GUI>
@@ -208,8 +299,14 @@
     <name>Unique rows</name>
     <count_rows>N</count_rows>
     <count_field/>
-    <fields/>
+    <fields>
+      <field>
+        <name>codigo</name>
+        <case_insensitive>Y</case_insensitive>
+      </field>
+    </fields>
     <reject_duplicate_row>N</reject_duplicate_row>
+    <error_description/>
     <distribute>Y</distribute>
     <copies>1</copies>
     <GUI>
@@ -225,31 +322,54 @@
   <transform>
     <type>DimensionLookup</type>
     <name>Dimension lookup/update</name>
-    <schema/>
-    <table>dim table name</table>
-    <connection/>
+    <schema>dw</schema>
+    <table>dim_disciplina</table>
+    <connection>postgres_dw</connection>
     <update>Y</update>
     <fields>
+      <key>
+        <name>codigo</name>
+        <lookup>codigo</lookup>
+      </key>
       <date>
         <name/>
         <from>date_from</from>
         <to>date_to</to>
       </date>
+      <field>
+        <name>nome</name>
+        <lookup>nome</lookup>
+        <update>Insert</update>
+      </field>
+      <field>
+        <name>departamento_responsavel</name>
+        <lookup>departamento_responsavel</lookup>
+        <update>Insert</update>
+      </field>
+      <field>
+        <name>cr_total</name>
+        <lookup>cr_total</lookup>
+        <update>Insert</update>
+      </field>
       <return>
-        <name/>
+        <name>sk_disciplina</name>
         <rename/>
+        <creation_method>field</creation_method>
         <version>version</version>
       </return>
     </fields>
+    <sequence/>
+    <tkSourceField>sk_disciplina_gerada</tkSourceField>
     <commit>100</commit>
     <useBatch>N</useBatch>
     <min_year>1900</min_year>
     <max_year>2199</max_year>
-    <cache_size>5000</cache_size>
+    <cache_size>-1</cache_size>
     <use_start_date_alternative>N</use_start_date_alternative>
+    <start_date_field_name/>
     <preload_cache>N</preload_cache>
     <ignore_zero_length_validity>N</ignore_zero_length_validity>
-    <unknown_row_check_disabled>N</unknown_row_check_disabled>
+    <unknown_row_check_disabled>Y</unknown_row_check_disabled>
     <distribute>Y</distribute>
     <copies>1</copies>
     <GUI>
@@ -271,7 +391,7 @@
     <hop>
       <from>CSV file input</from>
       <to>Select values 2</to>
-      <enabled>Y</enabled>
+      <enabled>N</enabled>
     </hop>
     <hop>
       <from>Select values</from>
@@ -281,17 +401,17 @@
     <hop>
       <from>Select values 2</from>
       <to>Dummy (do nothing)</to>
-      <enabled>Y</enabled>
+      <enabled>N</enabled>
     </hop>
     <hop>
       <from>Select values 3</from>
       <to>Dummy (do nothing)</to>
-      <enabled>Y</enabled>
+      <enabled>N</enabled>
     </hop>
     <hop>
       <from>JSON input</from>
       <to>Select values 3</to>
-      <enabled>Y</enabled>
+      <enabled>N</enabled>
     </hop>
     <hop>
       <from>Dummy (do nothing)</from>
