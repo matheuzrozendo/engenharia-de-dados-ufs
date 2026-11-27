@@ -186,8 +186,21 @@ preservando o tratamento de NULL do PostgreSQL.
 O MongoDB valida o conteúdo de cada documento e a unicidade dos índices.
 Para referências entre coleções, o CRUD chama `validar_referencias` dentro da
 transação de escrita. Escritas diretas no Atlas podem criar referências órfãs.
-O futuro importador deve validar o conjunto carregado na mesma transação antes
-do commit, inclusive ciclos como professor/departamento, e coordenar as escritas
+O importador valida as referências do conjunto carregado antes do commit,
+inclusive ciclos como professor/departamento, e coordena as escritas
 com o CRUD pelo registro de controle. A auditoria do inicializador também detecta
 referências órfãs já gravadas. O SQL de origem declara para alocações a chave
 primária composta e a combinação única de horário/sala, sem declarar FKs.
+
+## 7. Carga inicial
+
+Na raiz do projeto, execute `python parte2-mongodb/importar_mongo.py` para
+comparar as 16 tabelas do esquema `universidade_completa` no PostgreSQL com o
+banco `universidade` no Atlas. A origem é o estado atual do PostgreSQL, incluindo
+os dados do dump que já foram carregados nele e as alterações da Parte 1.
+O programa usa as mesmas variáveis de conexão dos dois CRUDs.
+
+Para efetivar a carga, acrescente `--aplicar`. Documentos idênticos são
+ignorados e documentos exclusivos do MongoDB são preservados. Uma chave já
+ocupada por dados diferentes interrompe a carga para revisão. A opção de
+gravação faz as inserções em uma única transação para o volume do trabalho.
