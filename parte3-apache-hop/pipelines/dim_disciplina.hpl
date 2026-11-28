@@ -11,7 +11,7 @@
     <created_user>-</created_user>
     <modified_user>-</modified_user>
     <created_date>2026/11/20 16:10:29.474</created_date>
-    <modified_date>2026/11/26 14:38:40.610</modified_date>
+    <modified_date>2026/11/28 14:41:02.750</modified_date>
     <created_hop_version/>
     <modified_hop_version>2.20.0</modified_hop_version>
   </info>
@@ -19,7 +19,6 @@
     <type>TableInput</type>
     <name>Table input</name>
     <sql>SELECT
-    ROW_NUMBER() OVER (ORDER BY disc.cod_disc)::integer AS sk_disciplina_gerada,
     disc.cod_disc AS codigo,
     disc.nome,
     dep.nome AS departamento_responsavel,
@@ -39,34 +38,8 @@ LEFT JOIN universidade_completa.departamento dep ON disc.depto_responsavel = dep
     <distribute>Y</distribute>
     <copies>1</copies>
     <GUI>
-      <xloc>192</xloc>
-      <yloc>224</yloc>
-    </GUI>
-    <partitioning>
-      <method>none</method>
-      <schema_name/>
-    </partitioning>
-    <attributes/>
-  </transform>
-  <transform>
-    <type>CSVInput</type>
-    <name>CSV file input</name>
-    <include_filename>N</include_filename>
-    <header>Y</header>
-    <separator>,</separator>
-    <enclosure>"</enclosure>
-    <buffer_size>50000</buffer_size>
-    <lazy_conversion>N</lazy_conversion>
-    <add_filename_result>N</add_filename_result>
-    <parallel>N</parallel>
-    <newline_possible>N</newline_possible>
-    <ignoreFields>N</ignoreFields>
-    <fields/>
-    <distribute>Y</distribute>
-    <copies>1</copies>
-    <GUI>
-      <xloc>192</xloc>
-      <yloc>368</yloc>
+      <xloc>400</xloc>
+      <yloc>288</yloc>
     </GUI>
     <partitioning>
       <method>none</method>
@@ -102,37 +75,13 @@ LEFT JOIN universidade_completa.departamento dep ON disc.depto_responsavel = dep
         <length>-2</length>
         <precision>-2</precision>
       </field>
-      <field>
-        <name>sk_disciplina_gerada</name>
-        <rename/>
-        <length>-2</length>
-        <precision>-2</precision>
-      </field>
       <select_unspecified>N</select_unspecified>
     </fields>
     <distribute>Y</distribute>
     <copies>1</copies>
     <GUI>
-      <xloc>368</xloc>
-      <yloc>224</yloc>
-    </GUI>
-    <partitioning>
-      <method>none</method>
-      <schema_name/>
-    </partitioning>
-    <attributes/>
-  </transform>
-  <transform>
-    <type>SelectValues</type>
-    <name>Select values 2</name>
-    <fields>
-      <select_unspecified>N</select_unspecified>
-    </fields>
-    <distribute>Y</distribute>
-    <copies>1</copies>
-    <GUI>
-      <xloc>368</xloc>
-      <yloc>368</yloc>
+      <xloc>576</xloc>
+      <yloc>288</yloc>
     </GUI>
     <partitioning>
       <method>none</method>
@@ -149,8 +98,8 @@ LEFT JOIN universidade_completa.departamento dep ON disc.depto_responsavel = dep
     <distribute>Y</distribute>
     <copies>1</copies>
     <GUI>
-      <xloc>368</xloc>
-      <yloc>512</yloc>
+      <xloc>576</xloc>
+      <yloc>576</yloc>
     </GUI>
     <partitioning>
       <method>none</method>
@@ -182,8 +131,8 @@ LEFT JOIN universidade_completa.departamento dep ON disc.depto_responsavel = dep
     <distribute>Y</distribute>
     <copies>1</copies>
     <GUI>
-      <xloc>192</xloc>
-      <yloc>512</yloc>
+      <xloc>400</xloc>
+      <yloc>576</yloc>
     </GUI>
     <partitioning>
       <method>none</method>
@@ -197,8 +146,8 @@ LEFT JOIN universidade_completa.departamento dep ON disc.depto_responsavel = dep
     <distribute>Y</distribute>
     <copies>1</copies>
     <GUI>
-      <xloc>576</xloc>
-      <yloc>368</yloc>
+      <xloc>784</xloc>
+      <yloc>432</yloc>
     </GUI>
     <partitioning>
       <method>none</method>
@@ -253,8 +202,8 @@ LEFT JOIN universidade_completa.departamento dep ON disc.depto_responsavel = dep
     <distribute>Y</distribute>
     <copies>1</copies>
     <GUI>
-      <xloc>704</xloc>
-      <yloc>368</yloc>
+      <xloc>912</xloc>
+      <yloc>432</yloc>
     </GUI>
     <partitioning>
       <method>none</method>
@@ -285,8 +234,8 @@ LEFT JOIN universidade_completa.departamento dep ON disc.depto_responsavel = dep
     <distribute>Y</distribute>
     <copies>1</copies>
     <GUI>
-      <xloc>816</xloc>
-      <yloc>368</yloc>
+      <xloc>1024</xloc>
+      <yloc>432</yloc>
     </GUI>
     <partitioning>
       <method>none</method>
@@ -310,8 +259,8 @@ LEFT JOIN universidade_completa.departamento dep ON disc.depto_responsavel = dep
     <distribute>Y</distribute>
     <copies>1</copies>
     <GUI>
-      <xloc>944</xloc>
-      <yloc>368</yloc>
+      <xloc>1152</xloc>
+      <yloc>432</yloc>
     </GUI>
     <partitioning>
       <method>none</method>
@@ -360,7 +309,7 @@ LEFT JOIN universidade_completa.departamento dep ON disc.depto_responsavel = dep
     </fields>
     <sequence/>
     <tkSourceField>sk_disciplina_gerada</tkSourceField>
-    <commit>100</commit>
+    <commit>5000</commit>
     <useBatch>N</useBatch>
     <min_year>1900</min_year>
     <max_year>2199</max_year>
@@ -373,8 +322,630 @@ LEFT JOIN universidade_completa.departamento dep ON disc.depto_responsavel = dep
     <distribute>Y</distribute>
     <copies>1</copies>
     <GUI>
-      <xloc>1072</xloc>
-      <yloc>368</yloc>
+      <xloc>1600</xloc>
+      <yloc>256</yloc>
+    </GUI>
+    <partitioning>
+      <method>none</method>
+      <schema_name/>
+    </partitioning>
+    <attributes/>
+  </transform>
+  <transform>
+    <type>CSVInput</type>
+    <name>CSV file input</name>
+    <filename>${PROJECT_HOME}/../csvs/com-csv-componentes-curriculares-da-ufs.csv</filename>
+    <include_filename>N</include_filename>
+    <rownum_field/>
+    <header>Y</header>
+    <separator>,</separator>
+    <enclosure>"</enclosure>
+    <buffer_size>50000</buffer_size>
+    <lazy_conversion>N</lazy_conversion>
+    <add_filename_result>N</add_filename_result>
+    <parallel>N</parallel>
+    <encoding>UTF-8</encoding>
+    <newline_possible>N</newline_possible>
+    <schemaDefinition/>
+    <ignoreFields>N</ignoreFields>
+    <namingScheme/>
+    <fields>
+      <field>
+        <name>id_componente</name>
+        <length>15</length>
+        <type>Integer</type>
+        <format>#</format>
+        <trim_type>none</trim_type>
+        <precision>0</precision>
+        <currency>$</currency>
+        <decimal>,</decimal>
+        <group>.</group>
+      </field>
+      <field>
+        <name>nivel</name>
+        <length>1</length>
+        <type>String</type>
+        <format/>
+        <trim_type>none</trim_type>
+        <precision>-1</precision>
+        <currency>$</currency>
+        <decimal>.</decimal>
+        <group>,</group>
+      </field>
+      <field>
+        <name>tipo_componente</name>
+        <length>10</length>
+        <type>String</type>
+        <format/>
+        <trim_type>none</trim_type>
+        <precision>-1</precision>
+        <currency>$</currency>
+        <decimal>.</decimal>
+        <group>,</group>
+      </field>
+      <field>
+        <name>codigo</name>
+        <length>9</length>
+        <type>String</type>
+        <format/>
+        <trim_type>none</trim_type>
+        <precision>-1</precision>
+        <currency>$</currency>
+        <decimal>.</decimal>
+        <group>,</group>
+      </field>
+      <field>
+        <name>nome</name>
+        <length>30</length>
+        <type>String</type>
+        <format/>
+        <trim_type>none</trim_type>
+        <precision>-1</precision>
+        <currency>$</currency>
+        <decimal>.</decimal>
+        <group>,</group>
+      </field>
+      <field>
+        <name>departamento</name>
+        <length>3</length>
+        <type>String</type>
+        <format/>
+        <trim_type>none</trim_type>
+        <precision>-1</precision>
+        <currency>$</currency>
+        <decimal>.</decimal>
+        <group>,</group>
+      </field>
+      <field>
+        <name>codigo_antigo</name>
+        <length>15</length>
+        <type>Integer</type>
+        <format>#</format>
+        <trim_type>none</trim_type>
+        <precision>0</precision>
+        <currency>$</currency>
+        <decimal>,</decimal>
+        <group>.</group>
+      </field>
+      <field>
+        <name>ch_total</name>
+        <length>15</length>
+        <type>Integer</type>
+        <format>#</format>
+        <trim_type>none</trim_type>
+        <precision>0</precision>
+        <currency>$</currency>
+        <decimal>,</decimal>
+        <group>.</group>
+      </field>
+      <field>
+        <name>cr_total</name>
+        <length>15</length>
+        <type>Integer</type>
+        <format>#</format>
+        <trim_type>none</trim_type>
+        <precision>0</precision>
+        <currency>$</currency>
+        <decimal>,</decimal>
+        <group>.</group>
+      </field>
+      <field>
+        <name>ch_aula</name>
+        <length>15</length>
+        <type>Integer</type>
+        <format>#</format>
+        <trim_type>none</trim_type>
+        <precision>0</precision>
+        <currency>$</currency>
+        <decimal>,</decimal>
+        <group>.</group>
+      </field>
+      <field>
+        <name>ch_laboratorio</name>
+        <length>15</length>
+        <type>Integer</type>
+        <format>#</format>
+        <trim_type>none</trim_type>
+        <precision>0</precision>
+        <currency>$</currency>
+        <decimal>,</decimal>
+        <group>.</group>
+      </field>
+      <field>
+        <name>ch_estagio</name>
+        <length>15</length>
+        <type>Integer</type>
+        <format>#</format>
+        <trim_type>none</trim_type>
+        <precision>0</precision>
+        <currency>$</currency>
+        <decimal>,</decimal>
+        <group>.</group>
+      </field>
+      <field>
+        <name>ch_dedicada_docente</name>
+        <length>15</length>
+        <type>Integer</type>
+        <format>#</format>
+        <trim_type>none</trim_type>
+        <precision>0</precision>
+        <currency>$</currency>
+        <decimal>,</decimal>
+        <group>.</group>
+      </field>
+      <field>
+        <name>ch_ead</name>
+        <length>15</length>
+        <type>Integer</type>
+        <format>#</format>
+        <trim_type>none</trim_type>
+        <precision>0</precision>
+        <currency>$</currency>
+        <decimal>,</decimal>
+        <group>.</group>
+      </field>
+      <field>
+        <name>equivalencia</name>
+        <length>0</length>
+        <type>String</type>
+        <format/>
+        <trim_type>none</trim_type>
+        <precision>-1</precision>
+        <currency>$</currency>
+        <decimal>.</decimal>
+        <group>,</group>
+      </field>
+      <field>
+        <name>pre_requisito</name>
+        <length>17</length>
+        <type>String</type>
+        <format/>
+        <trim_type>none</trim_type>
+        <precision>-1</precision>
+        <currency>$</currency>
+        <decimal>.</decimal>
+        <group>,</group>
+      </field>
+      <field>
+        <name>co_requisito</name>
+        <length>0</length>
+        <type>String</type>
+        <format/>
+        <trim_type>none</trim_type>
+        <precision>-1</precision>
+        <currency>$</currency>
+        <decimal>.</decimal>
+        <group>,</group>
+      </field>
+      <field>
+        <name>ementa</name>
+        <length>484</length>
+        <type>String</type>
+        <format/>
+        <trim_type>none</trim_type>
+        <precision>-1</precision>
+        <currency>$</currency>
+        <decimal>.</decimal>
+        <group>,</group>
+      </field>
+      <field>
+        <name>bibliografia</name>
+        <length>0</length>
+        <type>String</type>
+        <format/>
+        <trim_type>none</trim_type>
+        <precision>-1</precision>
+        <currency>$</currency>
+        <decimal>.</decimal>
+        <group>,</group>
+      </field>
+      <field>
+        <name>curso</name>
+        <length>0</length>
+        <type>String</type>
+        <format/>
+        <trim_type>none</trim_type>
+        <precision>-1</precision>
+        <currency>$</currency>
+        <decimal>.</decimal>
+        <group>,</group>
+      </field>
+      <field>
+        <name>ativo</name>
+        <length>1</length>
+        <type>String</type>
+        <format/>
+        <trim_type>none</trim_type>
+        <precision>-1</precision>
+        <currency>$</currency>
+        <decimal>.</decimal>
+        <group>,</group>
+      </field>
+      <field>
+        <name>num_unidades</name>
+        <length>15</length>
+        <type>Integer</type>
+        <format>#</format>
+        <trim_type>none</trim_type>
+        <precision>0</precision>
+        <currency>$</currency>
+        <decimal>,</decimal>
+        <group>.</group>
+      </field>
+      <field>
+        <name>tem_orientador</name>
+        <length>1</length>
+        <type>String</type>
+        <format/>
+        <trim_type>none</trim_type>
+        <precision>-1</precision>
+        <currency>$</currency>
+        <decimal>.</decimal>
+        <group>,</group>
+      </field>
+      <field>
+        <name>aceita_subturma</name>
+        <length>1</length>
+        <type>String</type>
+        <format/>
+        <trim_type>none</trim_type>
+        <precision>-1</precision>
+        <currency>$</currency>
+        <decimal>.</decimal>
+        <group>,</group>
+      </field>
+      <field>
+        <name>permite_horario_flexivel</name>
+        <length>1</length>
+        <type>String</type>
+        <format/>
+        <trim_type>none</trim_type>
+        <precision>-1</precision>
+        <currency>$</currency>
+        <decimal>.</decimal>
+        <group>,</group>
+      </field>
+      <field>
+        <name>permite_horario_docente_flexivel</name>
+        <length>1</length>
+        <type>String</type>
+        <format/>
+        <trim_type>none</trim_type>
+        <precision>-1</precision>
+        <currency>$</currency>
+        <decimal>.</decimal>
+        <group>,</group>
+      </field>
+      <field>
+        <name>conteudo_variavel</name>
+        <length>1</length>
+        <type>String</type>
+        <format/>
+        <trim_type>none</trim_type>
+        <precision>-1</precision>
+        <currency>$</currency>
+        <decimal>.</decimal>
+        <group>,</group>
+      </field>
+      <field>
+        <name>eminentemente_pratica</name>
+        <length>1</length>
+        <type>String</type>
+        <format/>
+        <trim_type>none</trim_type>
+        <precision>-1</precision>
+        <currency>$</currency>
+        <decimal>.</decimal>
+        <group>,</group>
+      </field>
+    </fields>
+    <distribute>Y</distribute>
+    <copies>1</copies>
+    <GUI>
+      <xloc>240</xloc>
+      <yloc>432</yloc>
+    </GUI>
+    <partitioning>
+      <method>none</method>
+      <schema_name/>
+    </partitioning>
+    <attributes/>
+  </transform>
+  <transform>
+    <type>Sequence</type>
+    <name>Add sequence 2</name>
+    <valuename>sk_disciplina_gerada</valuename>
+    <use_database>N</use_database>
+    <connection/>
+    <schema/>
+    <seqname>SEQ_</seqname>
+    <use_counter>Y</use_counter>
+    <counter_name>seq_csv_disci</counter_name>
+    <start_at>1</start_at>
+    <increment_by>1</increment_by>
+    <max_value>999999999</max_value>
+    <configuration_transform/>
+    <start_field/>
+    <end_field/>
+    <increment_field/>
+    <distribute>Y</distribute>
+    <copies>1</copies>
+    <GUI>
+      <xloc>512</xloc>
+      <yloc>432</yloc>
+    </GUI>
+    <partitioning>
+      <method>none</method>
+      <schema_name/>
+    </partitioning>
+    <attributes/>
+  </transform>
+  <transform>
+    <type>SelectValues</type>
+    <name>Select values 2</name>
+    <fields>
+      <field>
+        <name>codigo</name>
+        <rename/>
+        <length>-2</length>
+        <precision>-2</precision>
+      </field>
+      <field>
+        <name>nome</name>
+        <rename/>
+        <length>-2</length>
+        <precision>-2</precision>
+      </field>
+      <field>
+        <name>departamento</name>
+        <rename>departamento_responsavel</rename>
+        <length>-2</length>
+        <precision>-2</precision>
+      </field>
+      <field>
+        <name>cr_total</name>
+        <rename/>
+        <length>-2</length>
+        <precision>-2</precision>
+      </field>
+      <select_unspecified>N</select_unspecified>
+    </fields>
+    <distribute>Y</distribute>
+    <copies>1</copies>
+    <GUI>
+      <xloc>624</xloc>
+      <yloc>432</yloc>
+    </GUI>
+    <partitioning>
+      <method>none</method>
+      <schema_name/>
+    </partitioning>
+    <attributes/>
+  </transform>
+  <transform>
+    <type>FilterRows</type>
+    <name>filtro</name>
+    <compare>
+      <condition>
+        <negated>N</negated>
+        <operator>-</operator>
+        <leftvalue>codigo</leftvalue>
+        <function>IS NOT NULL</function>
+        <conditions/>
+      </condition>
+    </compare>
+    <send_true_to>Sort rows 3</send_true_to>
+    <distribute>Y</distribute>
+    <copies>1</copies>
+    <GUI>
+      <xloc>336</xloc>
+      <yloc>432</yloc>
+    </GUI>
+    <partitioning>
+      <method>none</method>
+      <schema_name/>
+    </partitioning>
+    <attributes/>
+  </transform>
+  <transform>
+    <type>SortRows</type>
+    <name>Sort rows 3</name>
+    <fields>
+      <field>
+        <name>codigo</name>
+        <ascending>Y</ascending>
+        <case_sensitive>N</case_sensitive>
+        <collator_enabled>N</collator_enabled>
+        <collator_strength>0</collator_strength>
+        <presorted>N</presorted>
+      </field>
+    </fields>
+    <directory>${java.io.tmpdir}</directory>
+    <sort_prefix>out</sort_prefix>
+    <sort_size>1000000</sort_size>
+    <free_memory/>
+    <unique_rows>N</unique_rows>
+    <compress>N</compress>
+    <compress_variables/>
+    <distribute>Y</distribute>
+    <copies>1</copies>
+    <GUI>
+      <xloc>416</xloc>
+      <yloc>432</yloc>
+    </GUI>
+    <partitioning>
+      <method>none</method>
+      <schema_name/>
+    </partitioning>
+    <attributes/>
+  </transform>
+  <transform>
+    <type>Sequence</type>
+    <name>Add sequence 3</name>
+    <valuename>sk_disciplina_gerada</valuename>
+    <use_database>N</use_database>
+    <connection/>
+    <schema/>
+    <seqname>SEQ_</seqname>
+    <use_counter>Y</use_counter>
+    <counter_name>seq_csv_disci_final</counter_name>
+    <start_at>1</start_at>
+    <increment_by>1</increment_by>
+    <max_value>999999999</max_value>
+    <configuration_transform/>
+    <start_field/>
+    <end_field/>
+    <increment_field/>
+    <distribute>Y</distribute>
+    <copies>1</copies>
+    <GUI>
+      <xloc>1264</xloc>
+      <yloc>432</yloc>
+    </GUI>
+    <partitioning>
+      <method>none</method>
+      <schema_name/>
+    </partitioning>
+    <attributes/>
+  </transform>
+  <transform>
+    <type>Constant</type>
+    <name>Add constants 2</name>
+    <fields>
+      <field>
+        <currency/>
+        <decimal/>
+        <group/>
+        <nullif>1</nullif>
+        <name>version</name>
+        <type>Integer</type>
+        <format/>
+        <length>-1</length>
+        <precision>-1</precision>
+        <set_empty_string>N</set_empty_string>
+      </field>
+      <field>
+        <currency/>
+        <decimal/>
+        <group/>
+        <nullif>1900-01-01 00:00:00</nullif>
+        <name>date_from</name>
+        <type>Timestamp</type>
+        <format>yyyy-MM-dd HH:mm:ss</format>
+        <length>-1</length>
+        <precision>-1</precision>
+        <set_empty_string>N</set_empty_string>
+      </field>
+      <field>
+        <currency/>
+        <decimal/>
+        <group/>
+        <nullif>2199-12-31 23:59:59.999</nullif>
+        <name>date_to</name>
+        <type>Timestamp</type>
+        <format>yyyy-MM-dd HH:mm:ss.SSS</format>
+        <length>-1</length>
+        <precision>-1</precision>
+        <set_empty_string>N</set_empty_string>
+      </field>
+    </fields>
+    <distribute>Y</distribute>
+    <copies>1</copies>
+    <GUI>
+      <xloc>1392</xloc>
+      <yloc>432</yloc>
+    </GUI>
+    <partitioning>
+      <method>none</method>
+      <schema_name/>
+    </partitioning>
+    <attributes/>
+  </transform>
+  <transform>
+    <type>TableOutput</type>
+    <name>Table output</name>
+    <connection>postgres_dw</connection>
+    <schema>dw</schema>
+    <table>dim_disciplina</table>
+    <commit>5000</commit>
+    <truncate>N</truncate>
+    <only_when_have_rows>N</only_when_have_rows>
+    <ignore_errors>N</ignore_errors>
+    <use_batch>Y</use_batch>
+    <partitioning_enabled>N</partitioning_enabled>
+    <partitioning_field/>
+    <partitioning_daily>N</partitioning_daily>
+    <partitioning_monthly>Y</partitioning_monthly>
+    <tablename_in_field>N</tablename_in_field>
+    <tablename_field/>
+    <tablename_in_table>Y</tablename_in_table>
+    <return_keys>N</return_keys>
+    <return_field/>
+    <specify_fields>Y</specify_fields>
+    <auto_update_table_structure>N</auto_update_table_structure>
+    <always_drop_and_recreate>N</always_drop_and_recreate>
+    <add_columns>N</add_columns>
+    <drop_columns>N</drop_columns>
+    <change_column_types>N</change_column_types>
+    <fields>
+      <field>
+        <stream_name>codigo</stream_name>
+        <column_name>codigo</column_name>
+      </field>
+      <field>
+        <stream_name>nome</stream_name>
+        <column_name>nome</column_name>
+      </field>
+      <field>
+        <stream_name>departamento_responsavel</stream_name>
+        <column_name>departamento_responsavel</column_name>
+      </field>
+      <field>
+        <stream_name>cr_total</stream_name>
+        <column_name>cr_total</column_name>
+      </field>
+      <field>
+        <stream_name>sk_disciplina_gerada</stream_name>
+        <column_name>sk_disciplina</column_name>
+      </field>
+      <field>
+        <stream_name>version</stream_name>
+        <column_name>version</column_name>
+      </field>
+      <field>
+        <stream_name>date_from</stream_name>
+        <column_name>date_from</column_name>
+      </field>
+      <field>
+        <stream_name>date_to</stream_name>
+        <column_name>date_to</column_name>
+      </field>
+    </fields>
+    <distribute>Y</distribute>
+    <copies>1</copies>
+    <GUI>
+      <xloc>1520</xloc>
+      <yloc>432</yloc>
     </GUI>
     <partitioning>
       <method>none</method>
@@ -389,19 +960,9 @@ LEFT JOIN universidade_completa.departamento dep ON disc.depto_responsavel = dep
       <enabled>Y</enabled>
     </hop>
     <hop>
-      <from>CSV file input</from>
-      <to>Select values 2</to>
-      <enabled>N</enabled>
-    </hop>
-    <hop>
       <from>Select values</from>
       <to>Dummy (do nothing)</to>
       <enabled>Y</enabled>
-    </hop>
-    <hop>
-      <from>Select values 2</from>
-      <to>Dummy (do nothing)</to>
-      <enabled>N</enabled>
     </hop>
     <hop>
       <from>Select values 3</from>
@@ -429,8 +990,43 @@ LEFT JOIN universidade_completa.departamento dep ON disc.depto_responsavel = dep
       <enabled>Y</enabled>
     </hop>
     <hop>
+      <from>CSV file input</from>
+      <to>filtro</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Add sequence 2</from>
+      <to>Select values 2</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>filtro</from>
+      <to>Sort rows 3</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Sort rows 3</from>
+      <to>Add sequence 2</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Select values 2</from>
+      <to>Dummy (do nothing)</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
       <from>Unique rows</from>
-      <to>Dimension lookup/update</to>
+      <to>Add sequence 3</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Add sequence 3</from>
+      <to>Add constants 2</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Add constants 2</from>
+      <to>Table output</to>
       <enabled>Y</enabled>
     </hop>
   </order>

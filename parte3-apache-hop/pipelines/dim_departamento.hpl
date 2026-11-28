@@ -11,7 +11,7 @@
     <created_user>-</created_user>
     <modified_user>-</modified_user>
     <created_date>2026/11/20 16:10:17.919</created_date>
-    <modified_date>2026/11/28 10:04:37.976</modified_date>
+    <modified_date>2026/11/28 15:50:26.082</modified_date>
     <created_hop_version/>
     <modified_hop_version>2.20.0</modified_hop_version>
   </info>
@@ -19,7 +19,6 @@
     <type>TableInput</type>
     <name>Table input</name>
     <sql>SELECT
-    ROW_NUMBER() OVER (ORDER BY cod_depto)::integer AS sk_departamento_gerada,
     cod_depto AS codigo,
     nome
 FROM universidade_completa.departamento;</sql>
@@ -36,8 +35,8 @@ FROM universidade_completa.departamento;</sql>
     <distribute>Y</distribute>
     <copies>1</copies>
     <GUI>
-      <xloc>176</xloc>
-      <yloc>160</yloc>
+      <xloc>96</xloc>
+      <yloc>176</yloc>
     </GUI>
     <partitioning>
       <method>none</method>
@@ -48,7 +47,9 @@ FROM universidade_completa.departamento;</sql>
   <transform>
     <type>CSVInput</type>
     <name>CSV file input</name>
+    <filename>${PROJECT_HOME}/../csvs/uni-csv-unidades-academicas-da-ufs.csv</filename>
     <include_filename>N</include_filename>
+    <rownum_field/>
     <header>Y</header>
     <separator>,</separator>
     <enclosure>"</enclosure>
@@ -56,14 +57,150 @@ FROM universidade_completa.departamento;</sql>
     <lazy_conversion>N</lazy_conversion>
     <add_filename_result>N</add_filename_result>
     <parallel>N</parallel>
+    <encoding>UTF-8</encoding>
     <newline_possible>N</newline_possible>
+    <schemaDefinition/>
     <ignoreFields>N</ignoreFields>
-    <fields/>
+    <namingScheme/>
+    <fields>
+      <field>
+        <name>id_unidade</name>
+        <length>15</length>
+        <type>Integer</type>
+        <format>#</format>
+        <trim_type>none</trim_type>
+        <precision>0</precision>
+        <currency>$</currency>
+        <decimal>,</decimal>
+        <group>.</group>
+      </field>
+      <field>
+        <name>nome</name>
+        <length>66</length>
+        <type>String</type>
+        <format/>
+        <trim_type>none</trim_type>
+        <precision>-1</precision>
+        <currency>$</currency>
+        <decimal>.</decimal>
+        <group>,</group>
+      </field>
+      <field>
+        <name>sigla</name>
+        <length>7</length>
+        <type>String</type>
+        <format/>
+        <trim_type>none</trim_type>
+        <precision>-1</precision>
+        <currency>$</currency>
+        <decimal>.</decimal>
+        <group>,</group>
+      </field>
+      <field>
+        <name>sigla_academica</name>
+        <length>10</length>
+        <type>String</type>
+        <format/>
+        <trim_type>none</trim_type>
+        <precision>-1</precision>
+        <currency>$</currency>
+        <decimal>.</decimal>
+        <group>,</group>
+      </field>
+      <field>
+        <name>id_unidade_responsavel</name>
+        <length>15</length>
+        <type>Integer</type>
+        <format>#</format>
+        <trim_type>none</trim_type>
+        <precision>0</precision>
+        <currency>$</currency>
+        <decimal>,</decimal>
+        <group>.</group>
+      </field>
+      <field>
+        <name>unidade_responsavel</name>
+        <length>40</length>
+        <type>String</type>
+        <format/>
+        <trim_type>none</trim_type>
+        <precision>-1</precision>
+        <currency>$</currency>
+        <decimal>.</decimal>
+        <group>,</group>
+      </field>
+      <field>
+        <name>id_unidade_gestora</name>
+        <length>15</length>
+        <type>Integer</type>
+        <format>#</format>
+        <trim_type>none</trim_type>
+        <precision>0</precision>
+        <currency>$</currency>
+        <decimal>,</decimal>
+        <group>.</group>
+      </field>
+      <field>
+        <name>unidade_gestora</name>
+        <length>40</length>
+        <type>String</type>
+        <format/>
+        <trim_type>none</trim_type>
+        <precision>-1</precision>
+        <currency>$</currency>
+        <decimal>.</decimal>
+        <group>,</group>
+      </field>
+      <field>
+        <name>id_gestora_academica</name>
+        <length>15</length>
+        <type>Integer</type>
+        <format>#</format>
+        <trim_type>none</trim_type>
+        <precision>0</precision>
+        <currency>$</currency>
+        <decimal>,</decimal>
+        <group>.</group>
+      </field>
+      <field>
+        <name>unidade_gestora_academica</name>
+        <length>40</length>
+        <type>String</type>
+        <format/>
+        <trim_type>none</trim_type>
+        <precision>-1</precision>
+        <currency>$</currency>
+        <decimal>.</decimal>
+        <group>,</group>
+      </field>
+      <field>
+        <name>tipo_organizacional</name>
+        <length>50</length>
+        <type>String</type>
+        <format/>
+        <trim_type>none</trim_type>
+        <precision>-1</precision>
+        <currency>$</currency>
+        <decimal>.</decimal>
+        <group>,</group>
+      </field>
+      <field>
+        <name>tipo_academica</name>
+        <length>12</length>
+        <type>String</type>
+        <format/>
+        <trim_type>none</trim_type>
+        <precision>-1</precision>
+        <currency>$</currency>
+        <decimal>.</decimal>
+        <group>,</group>
+      </field>
+    </fields>
     <distribute>Y</distribute>
     <copies>1</copies>
     <GUI>
-      <xloc>176</xloc>
-      <yloc>304</yloc>
+      <xloc>96</xloc>
+      <yloc>352</yloc>
     </GUI>
     <partitioning>
       <method>none</method>
@@ -75,12 +212,6 @@ FROM universidade_completa.departamento;</sql>
     <type>SelectValues</type>
     <name>Select values</name>
     <fields>
-      <field>
-        <name>sk_departamento_gerada</name>
-        <rename/>
-        <length>-2</length>
-        <precision>-2</precision>
-      </field>
       <field>
         <name>codigo</name>
         <rename/>
@@ -98,77 +229,8 @@ FROM universidade_completa.departamento;</sql>
     <distribute>Y</distribute>
     <copies>1</copies>
     <GUI>
-      <xloc>352</xloc>
-      <yloc>160</yloc>
-    </GUI>
-    <partitioning>
-      <method>none</method>
-      <schema_name/>
-    </partitioning>
-    <attributes/>
-  </transform>
-  <transform>
-    <type>SelectValues</type>
-    <name>Select values 2</name>
-    <fields>
-      <select_unspecified>N</select_unspecified>
-    </fields>
-    <distribute>Y</distribute>
-    <copies>1</copies>
-    <GUI>
-      <xloc>352</xloc>
-      <yloc>304</yloc>
-    </GUI>
-    <partitioning>
-      <method>none</method>
-      <schema_name/>
-    </partitioning>
-    <attributes/>
-  </transform>
-  <transform>
-    <type>SelectValues</type>
-    <name>Select values 3</name>
-    <fields>
-      <select_unspecified>N</select_unspecified>
-    </fields>
-    <distribute>Y</distribute>
-    <copies>1</copies>
-    <GUI>
-      <xloc>352</xloc>
-      <yloc>448</yloc>
-    </GUI>
-    <partitioning>
-      <method>none</method>
-      <schema_name/>
-    </partitioning>
-    <attributes/>
-  </transform>
-  <transform>
-    <type>JsonInput</type>
-    <name>JSON input</name>
-    <include>N</include>
-    <include_field/>
-    <rownum>N</rownum>
-    <rownum_field/>
-    <limit>0</limit>
-    <valueField/>
-    <IsInFields>N</IsInFields>
-    <IsAFile>N</IsAFile>
-    <addresultfile>N</addresultfile>
-    <IsIgnoreEmptyFile>N</IsIgnoreEmptyFile>
-    <doNotFailIfNoFile>Y</doNotFailIfNoFile>
-    <ignoreMissingPath>Y</ignoreMissingPath>
-    <readurl>N</readurl>
-    <removeSourceField>N</removeSourceField>
-    <defaultPathLeafToNull>Y</defaultPathLeafToNull>
-    <resolveJsonPaths>Y</resolveJsonPaths>
-    <files/>
-    <fields/>
-    <distribute>Y</distribute>
-    <copies>1</copies>
-    <GUI>
-      <xloc>176</xloc>
-      <yloc>448</yloc>
+      <xloc>384</xloc>
+      <yloc>176</yloc>
     </GUI>
     <partitioning>
       <method>none</method>
@@ -182,8 +244,8 @@ FROM universidade_completa.departamento;</sql>
     <distribute>Y</distribute>
     <copies>1</copies>
     <GUI>
-      <xloc>560</xloc>
-      <yloc>304</yloc>
+      <xloc>592</xloc>
+      <yloc>352</yloc>
     </GUI>
     <partitioning>
       <method>none</method>
@@ -225,8 +287,8 @@ FROM universidade_completa.departamento;</sql>
     <distribute>Y</distribute>
     <copies>1</copies>
     <GUI>
-      <xloc>688</xloc>
-      <yloc>304</yloc>
+      <xloc>704</xloc>
+      <yloc>352</yloc>
     </GUI>
     <partitioning>
       <method>none</method>
@@ -258,7 +320,7 @@ FROM universidade_completa.departamento;</sql>
     <copies>1</copies>
     <GUI>
       <xloc>800</xloc>
-      <yloc>304</yloc>
+      <yloc>352</yloc>
     </GUI>
     <partitioning>
       <method>none</method>
@@ -282,8 +344,8 @@ FROM universidade_completa.departamento;</sql>
     <distribute>Y</distribute>
     <copies>1</copies>
     <GUI>
-      <xloc>928</xloc>
-      <yloc>304</yloc>
+      <xloc>896</xloc>
+      <yloc>352</yloc>
     </GUI>
     <partitioning>
       <method>none</method>
@@ -322,7 +384,7 @@ FROM universidade_completa.departamento;</sql>
     </fields>
     <sequence/>
     <tkSourceField>sk_departamento_gerada</tkSourceField>
-    <commit>100</commit>
+    <commit>5000</commit>
     <useBatch>N</useBatch>
     <min_year>1900</min_year>
     <max_year>2199</max_year>
@@ -335,8 +397,8 @@ FROM universidade_completa.departamento;</sql>
     <distribute>Y</distribute>
     <copies>1</copies>
     <GUI>
-      <xloc>1056</xloc>
-      <yloc>304</yloc>
+      <xloc>1264</xloc>
+      <yloc>96</yloc>
     </GUI>
     <partitioning>
       <method>none</method>
@@ -370,8 +432,8 @@ FROM universidade_completa.departamento;</sql>
     <distribute>Y</distribute>
     <copies>1</copies>
     <GUI>
-      <xloc>176</xloc>
-      <yloc>576</yloc>
+      <xloc>96</xloc>
+      <yloc>544</yloc>
     </GUI>
     <partitioning>
       <method>none</method>
@@ -402,8 +464,8 @@ FROM universidade_completa.departamento;</sql>
     <distribute>Y</distribute>
     <copies>1</copies>
     <GUI>
-      <xloc>368</xloc>
-      <yloc>576</yloc>
+      <xloc>192</xloc>
+      <yloc>544</yloc>
     </GUI>
     <partitioning>
       <method>none</method>
@@ -431,8 +493,8 @@ FROM universidade_completa.departamento;</sql>
     <distribute>Y</distribute>
     <copies>1</copies>
     <GUI>
-      <xloc>560</xloc>
-      <yloc>576</yloc>
+      <xloc>288</xloc>
+      <yloc>544</yloc>
     </GUI>
     <partitioning>
       <method>none</method>
@@ -444,12 +506,6 @@ FROM universidade_completa.departamento;</sql>
     <type>SelectValues</type>
     <name>Select values 4</name>
     <fields>
-      <field>
-        <name>sk_departamento_gerada</name>
-        <rename/>
-        <length>-2</length>
-        <precision>-2</precision>
-      </field>
       <field>
         <name>codigo</name>
         <rename/>
@@ -467,8 +523,303 @@ FROM universidade_completa.departamento;</sql>
     <distribute>Y</distribute>
     <copies>1</copies>
     <GUI>
-      <xloc>560</xloc>
-      <yloc>464</yloc>
+      <xloc>384</xloc>
+      <yloc>544</yloc>
+    </GUI>
+    <partitioning>
+      <method>none</method>
+      <schema_name/>
+    </partitioning>
+    <attributes/>
+  </transform>
+  <transform>
+    <type>Sequence</type>
+    <name>Add sequence 2</name>
+    <valuename>sk_departamento_gerada</valuename>
+    <use_database>N</use_database>
+    <connection/>
+    <schema/>
+    <seqname>SEQ_</seqname>
+    <use_counter>Y</use_counter>
+    <counter_name>seq_csv_depto</counter_name>
+    <start_at>1</start_at>
+    <increment_by>1</increment_by>
+    <max_value>999999999</max_value>
+    <configuration_transform/>
+    <start_field/>
+    <end_field/>
+    <increment_field/>
+    <distribute>Y</distribute>
+    <copies>1</copies>
+    <GUI>
+      <xloc>368</xloc>
+      <yloc>352</yloc>
+    </GUI>
+    <partitioning>
+      <method>none</method>
+      <schema_name/>
+    </partitioning>
+    <attributes/>
+  </transform>
+  <transform>
+    <type>SelectValues</type>
+    <name>Select values 2</name>
+    <fields>
+      <field>
+        <name>sigla</name>
+        <rename>codigo</rename>
+        <length>-2</length>
+        <precision>-2</precision>
+      </field>
+      <field>
+        <name>nome</name>
+        <rename/>
+        <length>-2</length>
+        <precision>-2</precision>
+      </field>
+      <select_unspecified>N</select_unspecified>
+    </fields>
+    <distribute>Y</distribute>
+    <copies>1</copies>
+    <GUI>
+      <xloc>480</xloc>
+      <yloc>352</yloc>
+    </GUI>
+    <partitioning>
+      <method>none</method>
+      <schema_name/>
+    </partitioning>
+    <attributes/>
+  </transform>
+  <transform>
+    <type>FilterRows</type>
+    <name>Filter rows</name>
+    <compare>
+      <condition>
+        <negated>N</negated>
+        <operator>-</operator>
+        <leftvalue>tipo_academica</leftvalue>
+        <function>=</function>
+        <value>
+          <name>constant</name>
+          <type>String</type>
+          <text>Departamento</text>
+          <length>-1</length>
+          <precision>-1</precision>
+          <isnull>N</isnull>
+          <mask/>
+        </value>
+        <conditions>
+          <condition>
+            <negated>N</negated>
+            <operator>-</operator>
+            <leftvalue>tipo_academica</leftvalue>
+            <function>=</function>
+            <value>
+              <name>constant</name>
+              <type>String</type>
+              <text>Departamento</text>
+              <length>-1</length>
+              <precision>-1</precision>
+              <isnull>N</isnull>
+              <mask/>
+            </value>
+            <conditions/>
+          </condition>
+          <condition>
+            <negated>N</negated>
+            <operator>AND</operator>
+            <leftvalue>sigla</leftvalue>
+            <function>IS NOT NULL</function>
+            <conditions/>
+          </condition>
+        </conditions>
+      </condition>
+    </compare>
+    <send_true_to>Sort rows 3</send_true_to>
+    <distribute>Y</distribute>
+    <copies>1</copies>
+    <GUI>
+      <xloc>192</xloc>
+      <yloc>352</yloc>
+    </GUI>
+    <partitioning>
+      <method>none</method>
+      <schema_name/>
+    </partitioning>
+    <attributes/>
+  </transform>
+  <transform>
+    <type>SortRows</type>
+    <name>Sort rows 3</name>
+    <fields>
+      <field>
+        <name>sigla_academica</name>
+        <ascending>Y</ascending>
+        <case_sensitive>N</case_sensitive>
+        <collator_enabled>N</collator_enabled>
+        <collator_strength>0</collator_strength>
+        <presorted>N</presorted>
+      </field>
+    </fields>
+    <directory>${java.io.tmpdir}</directory>
+    <sort_prefix>out</sort_prefix>
+    <sort_size>1000000</sort_size>
+    <free_memory/>
+    <unique_rows>N</unique_rows>
+    <compress>N</compress>
+    <compress_variables/>
+    <distribute>Y</distribute>
+    <copies>1</copies>
+    <GUI>
+      <xloc>272</xloc>
+      <yloc>352</yloc>
+    </GUI>
+    <partitioning>
+      <method>none</method>
+      <schema_name/>
+    </partitioning>
+    <attributes/>
+  </transform>
+  <transform>
+    <type>Sequence</type>
+    <name>Add sequence 3</name>
+    <valuename>sk_departamento_gerada</valuename>
+    <use_database>N</use_database>
+    <connection/>
+    <schema/>
+    <seqname>SEQ_</seqname>
+    <use_counter>Y</use_counter>
+    <counter_name>departamento_sk</counter_name>
+    <start_at>1</start_at>
+    <increment_by>1</increment_by>
+    <max_value>999999999</max_value>
+    <configuration_transform/>
+    <start_field/>
+    <end_field/>
+    <increment_field/>
+    <distribute>Y</distribute>
+    <copies>1</copies>
+    <GUI>
+      <xloc>1008</xloc>
+      <yloc>352</yloc>
+    </GUI>
+    <partitioning>
+      <method>none</method>
+      <schema_name/>
+    </partitioning>
+    <attributes/>
+  </transform>
+  <transform>
+    <type>Constant</type>
+    <name>Add constants</name>
+    <fields>
+      <field>
+        <currency/>
+        <decimal/>
+        <group/>
+        <nullif>1</nullif>
+        <name>version</name>
+        <type>Integer</type>
+        <format/>
+        <length>-1</length>
+        <precision>-1</precision>
+        <set_empty_string>N</set_empty_string>
+      </field>
+      <field>
+        <currency/>
+        <decimal/>
+        <group/>
+        <nullif>1900-01-01 00:00:00</nullif>
+        <name>date_from</name>
+        <type>Timestamp</type>
+        <format>yyyy-MM-dd HH:mm:ss</format>
+        <length>-1</length>
+        <precision>-1</precision>
+        <set_empty_string>N</set_empty_string>
+      </field>
+      <field>
+        <currency/>
+        <decimal/>
+        <group/>
+        <nullif>2199-12-31 23:59:59.999</nullif>
+        <name>date_to</name>
+        <type>Timestamp</type>
+        <format>yyyy-MM-dd HH:mm:ss.SSS</format>
+        <length>-1</length>
+        <precision>-1</precision>
+        <set_empty_string>N</set_empty_string>
+      </field>
+    </fields>
+    <distribute>Y</distribute>
+    <copies>1</copies>
+    <GUI>
+      <xloc>1152</xloc>
+      <yloc>352</yloc>
+    </GUI>
+    <partitioning>
+      <method>none</method>
+      <schema_name/>
+    </partitioning>
+    <attributes/>
+  </transform>
+  <transform>
+    <type>TableOutput</type>
+    <name>Table output</name>
+    <connection>postgres_dw</connection>
+    <schema>dw</schema>
+    <table>dim_departamento</table>
+    <commit>5000</commit>
+    <truncate>N</truncate>
+    <only_when_have_rows>N</only_when_have_rows>
+    <ignore_errors>N</ignore_errors>
+    <use_batch>Y</use_batch>
+    <partitioning_enabled>N</partitioning_enabled>
+    <partitioning_field/>
+    <partitioning_daily>N</partitioning_daily>
+    <partitioning_monthly>Y</partitioning_monthly>
+    <tablename_in_field>N</tablename_in_field>
+    <tablename_field/>
+    <tablename_in_table>Y</tablename_in_table>
+    <return_keys>N</return_keys>
+    <return_field/>
+    <specify_fields>Y</specify_fields>
+    <auto_update_table_structure>N</auto_update_table_structure>
+    <always_drop_and_recreate>N</always_drop_and_recreate>
+    <add_columns>N</add_columns>
+    <drop_columns>N</drop_columns>
+    <change_column_types>N</change_column_types>
+    <fields>
+      <field>
+        <stream_name>codigo</stream_name>
+        <column_name>codigo</column_name>
+      </field>
+      <field>
+        <stream_name>nome</stream_name>
+        <column_name>nome</column_name>
+      </field>
+      <field>
+        <stream_name>sk_departamento_gerada</stream_name>
+        <column_name>sk_departamento</column_name>
+      </field>
+      <field>
+        <stream_name>version</stream_name>
+        <column_name>version</column_name>
+      </field>
+      <field>
+        <stream_name>date_from</stream_name>
+        <column_name>date_from</column_name>
+      </field>
+      <field>
+        <stream_name>date_to</stream_name>
+        <column_name>date_to</column_name>
+      </field>
+    </fields>
+    <distribute>Y</distribute>
+    <copies>1</copies>
+    <GUI>
+      <xloc>1264</xloc>
+      <yloc>352</yloc>
     </GUI>
     <partitioning>
       <method>none</method>
@@ -483,29 +834,9 @@ FROM universidade_completa.departamento;</sql>
       <enabled>Y</enabled>
     </hop>
     <hop>
-      <from>CSV file input</from>
-      <to>Select values 2</to>
-      <enabled>N</enabled>
-    </hop>
-    <hop>
       <from>Select values</from>
       <to>junta</to>
       <enabled>Y</enabled>
-    </hop>
-    <hop>
-      <from>Select values 2</from>
-      <to>junta</to>
-      <enabled>N</enabled>
-    </hop>
-    <hop>
-      <from>Select values 3</from>
-      <to>junta</to>
-      <enabled>N</enabled>
-    </hop>
-    <hop>
-      <from>JSON input</from>
-      <to>Select values 3</to>
-      <enabled>N</enabled>
     </hop>
     <hop>
       <from>junta</from>
@@ -523,28 +854,63 @@ FROM universidade_completa.departamento;</sql>
       <enabled>Y</enabled>
     </hop>
     <hop>
-      <from>Unique rows</from>
-      <to>Dimension lookup/update</to>
-      <enabled>Y</enabled>
-    </hop>
-    <hop>
       <from>MongoDB input</from>
       <to>Sort rows 2</to>
-      <enabled>Y</enabled>
+      <enabled>N</enabled>
     </hop>
     <hop>
       <from>Sort rows 2</from>
       <to>Add sequence</to>
-      <enabled>Y</enabled>
+      <enabled>N</enabled>
     </hop>
     <hop>
       <from>Add sequence</from>
       <to>Select values 4</to>
-      <enabled>Y</enabled>
+      <enabled>N</enabled>
     </hop>
     <hop>
       <from>Select values 4</from>
       <to>junta</to>
+      <enabled>N</enabled>
+    </hop>
+    <hop>
+      <from>Add sequence 2</from>
+      <to>Select values 2</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>CSV file input</from>
+      <to>Filter rows</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Filter rows</from>
+      <to>Sort rows 3</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Sort rows 3</from>
+      <to>Add sequence 2</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Select values 2</from>
+      <to>junta</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Unique rows</from>
+      <to>Add sequence 3</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Add sequence 3</from>
+      <to>Add constants</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Add constants</from>
+      <to>Table output</to>
       <enabled>Y</enabled>
     </hop>
   </order>
