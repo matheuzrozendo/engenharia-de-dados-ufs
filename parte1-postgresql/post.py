@@ -22,6 +22,25 @@ def obter_conexao():
         port=DB_PORT
     )
 
+# --- FUNÇÕES AUXILIARES DE ENTRADA SEGURA ---
+def ler_inteiro(mensagem: str) -> int:
+    """Solicita um número inteiro ao usuário até que um valor válido seja inserido."""
+    while True:
+        entrada = input(mensagem).strip()
+        try:
+            return int(entrada)
+        except ValueError:
+            print("❌ Entrada inválida! Por favor, digite um número inteiro.")
+
+def ler_float(mensagem: str) -> float:
+    """Solicita um número decimal ao usuário até que um valor válido seja inserido."""
+    while True:
+        entrada = input(mensagem).strip().replace(",", ".")
+        try:
+            return float(entrada)
+        except ValueError:
+            print("❌ Entrada inválida! Por favor, digite um número válido (ex: 2500.50).")
+
 # ==========================================
 # 1. CRUD: USUÁRIO
 # ==========================================
@@ -111,7 +130,7 @@ def criar_professor():
     formacao = input("Formação (Graduacao, Especializacao, Mestrado, Doutorado): ")
     data_adm = input("Data Admissão (YYYY-MM-DD): ")
     jornada = input("Jornada (20h, 40h, DE): ")
-    salario = float(input("Salário: "))
+    salario = ler_float("Salário: ")
 
     try:
         with obter_conexao() as conn:
@@ -147,7 +166,7 @@ def listar_professores():
 def atualizar_professor():
     print("\n--- [UPDATE] Atualizar Professor ---")
     mat = input("Matrícula do professor: ")
-    novo_salario = float(input("Novo Salário: "))
+    novo_salario = ler_float("Novo Salário: ")
     nova_jornada = input("Nova Jornada (20h, 40h, DE): ")
 
     try:
@@ -186,9 +205,9 @@ def deletar_professor():
 def criar_turma():
     print("\n--- [CREATE] Cadastrar Turma ---")
     cod_disc = input("Código da Disciplina (Ex: COMP001): ")
-    numero = int(input("Número da Turma: "))
-    ano = int(input("Ano: "))
-    semestre = int(input("Semestre (1 ou 2): "))
+    numero = ler_inteiro("Número da Turma: ")
+    ano = ler_inteiro("Ano: ")
+    semestre = ler_inteiro("Semestre (1 ou 2): ")
 
     try:
         with obter_conexao() as conn:
@@ -219,8 +238,8 @@ def listar_turmas():
 
 def atualizar_turma():
     print("\n--- [UPDATE] Atualizar Turma ---")
-    id_turma = int(input("ID da Turma a alterar: "))
-    novo_numero = int(input("Novo Número da Turma: "))
+    id_turma = ler_inteiro("ID da Turma a alterar: ")
+    novo_numero = ler_inteiro("Novo Número da Turma: ")
 
     try:
         with obter_conexao() as conn:
@@ -237,7 +256,7 @@ def atualizar_turma():
 
 def deletar_turma():
     print("\n--- [DELETE] Excluir Turma ---")
-    id_turma = int(input("ID da Turma a remover: "))
+    id_turma = ler_inteiro("ID da Turma a remover: ")
 
     try:
         with obter_conexao() as conn:
@@ -257,7 +276,7 @@ def deletar_turma():
 # ==========================================
 def criar_leciona():
     print("\n--- [CREATE] Associar Professor à Turma ---")
-    id_turma = int(input("ID da Turma: "))
+    id_turma = ler_inteiro("ID da Turma: ")
     mat_professor = input("Matrícula do Professor: ")
 
     try:
@@ -294,7 +313,7 @@ def listar_leciona():
 def atualizar_leciona():
     print("\n--- [UPDATE] Atualizar Professor da Turma ---")
 
-    id_turma = int(input("ID da Turma: "))
+    id_turma = ler_inteiro("ID da Turma: ")
     mat_antiga = input("Matrícula do Professor Atual: ")
     mat_nova = input("Matrícula do Novo Professor: ")
 
@@ -330,7 +349,7 @@ def atualizar_leciona():
 
 def deletar_leciona():
     print("\n--- [DELETE] Removendo Associação (Leciona) ---")
-    id_turma = int(input("ID da Turma: "))
+    id_turma = ler_inteiro("ID da Turma: ")
     mat_professor = input("Matrícula do Professor: ")
 
     try:
@@ -350,6 +369,25 @@ def deletar_leciona():
 # MENU PRINCIPAL
 # ==========================================
 def menu():
+    acoes = {
+        "1": criar_usuario,
+        "2": listar_usuarios,
+        "3": atualizar_usuario,
+        "4": deletar_usuario,
+        "5": criar_professor,
+        "6": listar_professores,
+        "7": atualizar_professor,
+        "8": deletar_professor,
+        "9": criar_turma,
+        "10": listar_turmas,
+        "11": atualizar_turma,
+        "12": deletar_turma,
+        "13": criar_leciona,
+        "14": listar_leciona,
+        "15": atualizar_leciona,
+        "16": deletar_leciona,
+    }
+
     while True:
         print("\n==========================================")
         print("     SISTEMA UNIVERSITÁRIO - PARTE 1     ")
@@ -376,27 +414,15 @@ def menu():
         print("------------------------------------------")
         print("0.  Sair")
         
-        opcao = input("Escolha uma opção: ")
+        opcao = input("Escolha uma opção: ").strip()
 
-        if opcao == "1": criar_usuario()
-        elif opcao == "2": listar_usuarios()
-        elif opcao == "3": atualizar_usuario()
-        elif opcao == "4": deletar_usuario()
-        elif opcao == "5": criar_professor()
-        elif opcao == "6": listar_professores()
-        elif opcao == "7": atualizar_professor()
-        elif opcao == "8": deletar_professor()
-        elif opcao == "9": criar_turma()
-        elif opcao == "10": listar_turmas()
-        elif opcao == "11": atualizar_turma()
-        elif opcao == "12": deletar_turma()
-        elif opcao == "13": criar_leciona()
-        elif opcao == "14": listar_leciona()
-        elif opcao == "15": atualizar_leciona()
-        elif opcao == "16": deletar_leciona()
-        elif opcao == "0":
+        if opcao == "0":
             print("Encerrando o programa...")
             break
+
+        acao = acoes.get(opcao)
+        if acao:
+            acao()
         else:
             print("Opção inválida!")
 

@@ -22,7 +22,8 @@ PostgreSQL e a futura integração usando Apache Hop.
 ## 3. Coleções principais
 
 ### usuarios
-- _id: CPF do usuário
+
+- \_id: CPF do usuário
 - nome
 - data_nascimento
 - email: array
@@ -31,13 +32,15 @@ PostgreSQL e a futura integração usando Apache Hop.
 - senha
 
 ### estudantes
-- _id: matrícula do estudante
+
+- \_id: matrícula do estudante
 - cpf: referência ao usuário
 - MC
 - ano_ingresso
 
 ### cursos
-- _id: identificador do curso
+
+- \_id: identificador do curso
 - nome
 - grau
 - turno
@@ -45,7 +48,8 @@ PostgreSQL e a futura integração usando Apache Hop.
 - nivel
 
 ### vinculos
-- _id: identificador do vínculo
+
+- \_id: identificador do vínculo
 - mat_estudante: referência ao estudante
 - curso: referência ao curso
 - data_entrada
@@ -57,6 +61,7 @@ PostgreSQL e a futura integração usando Apache Hop.
 Execute `python parte2-mongodb/crud.py` na raiz do projeto com
 `pymongo`, `python-dotenv` e a variável `MONGO_URI` configurados.
 O menu oferece as operações:
+
 - CREATE: inserir documentos.
 - READ: consultar documentos.
 - UPDATE: atualizar documentos.
@@ -80,7 +85,8 @@ Essas verificações da aplicação se aplicam às escritas feitas pelo menu.
 ## 5. Demais coleções
 
 ### professores
-- _id: matrícula do professor
+
+- \_id: matrícula do professor
 - cpf: referência ao usuário
 - departamento: referência ao departamento
 - formacao
@@ -89,73 +95,86 @@ Essas verificações da aplicação se aplicam às escritas feitas pelo menu.
 - salario
 
 ### departamentos
-- _id: código do departamento
+
+- \_id: código do departamento
 - nome
 - chefe: referência ao professor
 - orcamento
 - comissal
 
 ### disciplinas
-- _id: código da disciplina
+
+- \_id: código da disciplina
 - nome
 - pre_req: referência a outra disciplina
 - creditos
 - depto_responsavel: referência ao departamento
 
 ### semestres
-- _id: combinação de ano e semestre
+
+- \_id: combinação de ano e semestre
 - ano
 - semestre
 - data_inicio
 - data_fom
 
 ### projetos
-- _id: id_projeto
+
+- \_id: id_projeto
 - descricao
 
 ### planos
-- _id: chave composta (mat_estudante, ano)
+
+- \_id: chave composta (mat_estudante, ano)
 - id_projeto: referência à coleção projetos
 - mat_professor: referência à coleção professores
 - mat_estudante: referência à coleção estudantes
 - ano
 
 ### salas
-- _id: id_sala
+
+- \_id: id_sala
 - descricao
 
 ### horarios
-- _id: id_horario
+
+- \_id: id_horario
 - dia
 - slot
 
 ### turmas
-- _id: id_turma
+
+- \_id: id_turma
 - cod_disc: referência à coleção disciplinas (obrigatório)
 - numero
 - ano
 - semestre
 
 Restrições:
+
 - Chave única: (cod_disc, numero, semestre, ano).
 - (ano, semestre) referencia a coleção semestres.
 
 ### leciona
-- _id: chave composta (id_turma, mat_professor)
+
+- \_id: chave composta (id_turma, mat_professor)
 - id_turma: referência à coleção turmas (obrigatório)
 - mat_professor: referência à coleção professores (obrigatório)
 
 ### alocacoes
-- _id: chave composta (id_turma, id_horario)
+
+- \_id: chave composta (id_turma, id_horario)
 - id_turma
 - id_horario
 - id_sala
 
 Restrições:
+
 - Chave única: (id_horario, id_sala).
 
 ### cursa
-- _id: chave composta (mat_estudante, id_turma)
+
+- \_id: chave composta (mat_estudante, id_turma)
 - mat_estudante: referência à coleção estudantes
 - id_turma: referência à coleção turmas
 - nota
