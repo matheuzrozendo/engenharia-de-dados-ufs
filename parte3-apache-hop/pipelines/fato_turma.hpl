@@ -11,7 +11,7 @@
     <created_user>-</created_user>
     <modified_user>-</modified_user>
     <created_date>2026/11/20 16:10:40.376</created_date>
-    <modified_date>2026/11/28 17:12:59.496</modified_date>
+    <modified_date>2026/11/29 18:01:08.386</modified_date>
     <created_hop_version/>
     <modified_hop_version>2.20.0</modified_hop_version>
   </info>
@@ -22,7 +22,7 @@
     SELECT
         id_turma,
         COUNT(mat_estudante)::integer AS qtd_matriculados,
-        ROUND(AVG(nota)::numeric, 2) AS media_notas,
+        ROUND(AVG(nota::numeric), 2) AS media_notas,
         CASE WHEN COUNT(nota) > 0 THEN COUNT(CASE WHEN nota >= 5.0 THEN 1 END)::integer ELSE NULL END AS qtd_aprovados,
         CASE WHEN COUNT(nota) > 0 THEN COUNT(CASE WHEN nota &lt; 5.0 THEN 1 END)::integer ELSE NULL END AS qtd_reprovados
     FROM universidade_completa.cursa
@@ -37,7 +37,8 @@ SELECT
     COALESCE(m.qtd_matriculados, 0) AS qtd_matriculados,
     m.media_notas,
     m.qtd_aprovados,
-    m.qtd_reprovados
+    m.qtd_reprovados,
+    COALESCE(NULLIF(TRIM(p.mat_professor), ''), 'N/I') AS id_professor
 FROM universidade_completa.turma t
 LEFT JOIN universidade_completa.leciona l ON t.id_turma = l.id_turma
 LEFT JOIN universidade_completa.professor p ON l.mat_professor = p.mat_professor
@@ -124,6 +125,12 @@ LEFT JOIN metricas_turma m ON t.id_turma = m.id_turma;</sql>
         <length>-2</length>
         <precision>-2</precision>
       </field>
+      <field>
+        <name>id_professor</name>
+        <rename/>
+        <length>-2</length>
+        <precision>-2</precision>
+      </field>
       <select_unspecified>N</select_unspecified>
     </fields>
     <distribute>Y</distribute>
@@ -196,7 +203,7 @@ LEFT JOIN metricas_turma m ON t.id_turma = m.id_turma;</sql>
     <copies>1</copies>
     <GUI>
       <xloc>432</xloc>
-      <yloc>304</yloc>
+      <yloc>256</yloc>
     </GUI>
     <partitioning>
       <method>none</method>
@@ -234,7 +241,7 @@ LEFT JOIN metricas_turma m ON t.id_turma = m.id_turma;</sql>
     <distribute>Y</distribute>
     <copies>1</copies>
     <GUI>
-      <xloc>784</xloc>
+      <xloc>800</xloc>
       <yloc>448</yloc>
     </GUI>
     <partitioning>
@@ -326,6 +333,46 @@ LEFT JOIN metricas_turma m ON t.id_turma = m.id_turma;</sql>
         <collator_strength>0</collator_strength>
         <presorted>N</presorted>
       </field>
+      <field>
+        <name>qtd_matriculados</name>
+        <ascending>Y</ascending>
+        <case_sensitive>N</case_sensitive>
+        <collator_enabled>N</collator_enabled>
+        <collator_strength>0</collator_strength>
+        <presorted>N</presorted>
+      </field>
+      <field>
+        <name>media_notas</name>
+        <ascending>Y</ascending>
+        <case_sensitive>N</case_sensitive>
+        <collator_enabled>N</collator_enabled>
+        <collator_strength>0</collator_strength>
+        <presorted>N</presorted>
+      </field>
+      <field>
+        <name>qtd_aprovados</name>
+        <ascending>Y</ascending>
+        <case_sensitive>N</case_sensitive>
+        <collator_enabled>N</collator_enabled>
+        <collator_strength>0</collator_strength>
+        <presorted>N</presorted>
+      </field>
+      <field>
+        <name>qtd_reprovados</name>
+        <ascending>Y</ascending>
+        <case_sensitive>N</case_sensitive>
+        <collator_enabled>N</collator_enabled>
+        <collator_strength>0</collator_strength>
+        <presorted>N</presorted>
+      </field>
+      <field>
+        <name>id_professor</name>
+        <ascending>Y</ascending>
+        <case_sensitive>N</case_sensitive>
+        <collator_enabled>N</collator_enabled>
+        <collator_strength>0</collator_strength>
+        <presorted>N</presorted>
+      </field>
     </fields>
     <directory>${java.io.tmpdir}</directory>
     <sort_prefix>out</sort_prefix>
@@ -337,7 +384,7 @@ LEFT JOIN metricas_turma m ON t.id_turma = m.id_turma;</sql>
     <distribute>Y</distribute>
     <copies>1</copies>
     <GUI>
-      <xloc>688</xloc>
+      <xloc>704</xloc>
       <yloc>320</yloc>
     </GUI>
     <partitioning>
@@ -351,13 +398,54 @@ LEFT JOIN metricas_turma m ON t.id_turma = m.id_turma;</sql>
     <name>Unique rows</name>
     <count_rows>N</count_rows>
     <count_field/>
-    <fields/>
+    <fields>
+      <field>
+        <name>nome</name>
+        <case_insensitive>Y</case_insensitive>
+      </field>
+      <field>
+        <name>cod_disc</name>
+        <case_insensitive>Y</case_insensitive>
+      </field>
+      <field>
+        <name>cod_depto</name>
+        <case_insensitive>Y</case_insensitive>
+      </field>
+      <field>
+        <name>ano</name>
+        <case_insensitive>N</case_insensitive>
+      </field>
+      <field>
+        <name>periodo</name>
+        <case_insensitive>N</case_insensitive>
+      </field>
+      <field>
+        <name>id_professor</name>
+        <case_insensitive>Y</case_insensitive>
+      </field>
+      <field>
+        <name>qtd_matriculados</name>
+        <case_insensitive>N</case_insensitive>
+      </field>
+      <field>
+        <name>media_notas</name>
+        <case_insensitive>N</case_insensitive>
+      </field>
+      <field>
+        <name>qtd_aprovados</name>
+        <case_insensitive>N</case_insensitive>
+      </field>
+      <field>
+        <name>qtd_reprovados</name>
+        <case_insensitive>N</case_insensitive>
+      </field>
+    </fields>
     <reject_duplicate_row>N</reject_duplicate_row>
     <error_description/>
     <distribute>Y</distribute>
     <copies>1</copies>
     <GUI>
-      <xloc>784</xloc>
+      <xloc>800</xloc>
       <yloc>320</yloc>
     </GUI>
     <partitioning>
@@ -377,10 +465,10 @@ LEFT JOIN metricas_turma m ON t.id_turma = m.id_turma;</sql>
       <schema>dw</schema>
       <table>dim_professor</table>
       <key>
-        <name>nome</name>
+        <name>id_professor</name>
         <name2/>
         <condition>=</condition>
-        <field>nome</field>
+        <field>id_professor</field>
       </key>
       <value>
         <name>sk_professor</name>
@@ -602,7 +690,7 @@ LEFT JOIN metricas_turma m ON t.id_turma = m.id_turma;</sql>
     <distribute>Y</distribute>
     <copies>1</copies>
     <GUI>
-      <xloc>560</xloc>
+      <xloc>576</xloc>
       <yloc>320</yloc>
     </GUI>
     <partitioning>
@@ -2276,12 +2364,24 @@ LEFT JOIN metricas_turma m ON t.id_turma = m.id_turma;</sql>
         <precision>-1</precision>
         <set_empty_string>N</set_empty_string>
       </field>
+      <field>
+        <currency/>
+        <decimal/>
+        <group/>
+        <nullif>CSV:PENDENTE</nullif>
+        <name>id_professor</name>
+        <type>String</type>
+        <format/>
+        <length>255</length>
+        <precision>-1</precision>
+        <set_empty_string>N</set_empty_string>
+      </field>
     </fields>
     <distribute>Y</distribute>
     <copies>1</copies>
     <GUI>
-      <xloc>320</xloc>
-      <yloc>592</yloc>
+      <xloc>288</xloc>
+      <yloc>752</yloc>
     </GUI>
     <partitioning>
       <method>none</method>
@@ -2347,13 +2447,19 @@ LEFT JOIN metricas_turma m ON t.id_turma = m.id_turma;</sql>
         <length>-2</length>
         <precision>-2</precision>
       </field>
+      <field>
+        <name>id_professor</name>
+        <rename/>
+        <length>-2</length>
+        <precision>-2</precision>
+      </field>
       <select_unspecified>N</select_unspecified>
     </fields>
     <distribute>Y</distribute>
     <copies>1</copies>
     <GUI>
-      <xloc>368</xloc>
-      <yloc>448</yloc>
+      <xloc>400</xloc>
+      <yloc>640</yloc>
     </GUI>
     <partitioning>
       <method>none</method>
@@ -2391,8 +2497,451 @@ LEFT JOIN metricas_turma m ON t.id_turma = m.id_turma;</sql>
     <distribute>Y</distribute>
     <copies>1</copies>
     <GUI>
+      <xloc>400</xloc>
+      <yloc>752</yloc>
+    </GUI>
+    <partitioning>
+      <method>none</method>
+      <schema_name/>
+    </partitioning>
+    <attributes/>
+  </transform>
+  <transform>
+    <type>MongoDbInput</type>
+    <name>MongoDB input</name>
+    <json_field_name>json</json_field_name>
+    <fields_name/>
+    <json_query>{
+  "$lookup": {
+    "from": "leciona",
+    "localField": "_id",
+    "foreignField": "id_turma",
+    "as": "docencia"
+  }
+},
+{
+  "$unwind": {
+    "path": "$docencia",
+    "preserveNullAndEmptyArrays": true
+  }
+},
+{
+  "$lookup": {
+    "from": "professores",
+    "localField": "docencia.mat_professor",
+    "foreignField": "_id",
+    "as": "professor"
+  }
+},
+{
+  "$lookup": {
+    "from": "usuarios",
+    "localField": "professor.cpf",
+    "foreignField": "_id",
+    "as": "usuario"
+  }
+},
+{
+  "$lookup": {
+    "from": "disciplinas",
+    "localField": "cod_disc",
+    "foreignField": "_id",
+    "as": "disciplina"
+  }
+},
+{
+  "$lookup": {
+    "from": "cursa",
+    "localField": "_id",
+    "foreignField": "id_turma",
+    "as": "matriculas"
+  }
+},
+{
+  "$set": {
+    "nome_professor": {
+      "$trim": {
+        "input": {
+          "$ifNull": [
+            {"$arrayElemAt": ["$usuario.nome", 0]},
+            ""
+          ]
+        }
+      }
+    },
+    "codigo_disciplina": {
+      "$trim": {
+        "input": {"$ifNull": ["$cod_disc", ""]}
+      }
+    },
+    "codigo_departamento": {
+      "$trim": {
+        "input": {
+          "$ifNull": [
+            {"$arrayElemAt": ["$disciplina.depto_responsavel", 0]},
+            ""
+          ]
+        }
+      }
+    },
+    "notas": {
+      "$map": {
+        "input": {
+          "$filter": {
+            "input": "$matriculas",
+            "as": "m",
+            "cond": {"$isNumber": "$$m.nota"}
+          }
+        },
+        "as": "m",
+        "in": {"$toDecimal": "$$m.nota"}
+      }
+    }
+  }
+},
+{
+  "$set": {
+    "media": {"$avg": "$notas"}
+  }
+},
+{
+  "$project": {
+    "_id": 0,
+    "id_professor": {
+    "$ifNull": [
+        {"$arrayElemAt": ["$professor._id", 0]},
+        "N/I"
+    ]
+},
+    "nome": {
+      "$cond": [
+        {"$eq": ["$nome_professor", ""]},
+        "N/I",
+        "$nome_professor"
+      ]
+    },
+    "cod_disc": {
+      "$cond": [
+        {"$eq": ["$codigo_disciplina", ""]},
+        "N/I",
+        "$codigo_disciplina"
+      ]
+    },
+    "cod_depto": {
+      "$cond": [
+        {"$eq": ["$codigo_departamento", ""]},
+        "N/I",
+        "$codigo_departamento"
+      ]
+    },
+    "ano": {
+      "$cond": [
+        {"$gte": ["$ano", 2000]},
+        "$ano",
+        0
+      ]
+    },
+    "periodo": {
+      "$cond": [
+        {
+          "$and": [
+            {"$gte": ["$ano", 2000]},
+            {"$gte": ["$semestre", 0]},
+            {"$lte": ["$semestre", 4]}
+          ]
+        },
+        "$semestre",
+        0
+      ]
+    },
+    "qtd_matriculados": {
+      "$size": {
+        "$filter": {
+          "input": "$matriculas",
+          "as": "m",
+          "cond": {
+            "$ne": [
+              {"$ifNull": ["$$m.mat_estudante", null]},
+              null
+            ]
+          }
+        }
+      }
+    },
+    "media_notas": {
+      "$cond": [
+        {"$eq": ["$media", null]},
+        null,
+        {
+          "$toDouble": {
+            "$divide": [
+              {
+                "$trunc": {
+                  "$add": [
+                    {"$multiply": ["$media", 100]},
+                    {
+                      "$cond": [
+                        {"$gte": ["$media", 0]},
+                        {"$toDecimal": "0.5"},
+                        {"$toDecimal": "-0.5"}
+                      ]
+                    }
+                  ]
+                }
+              },
+              100
+            ]
+          }
+        }
+      ]
+    },
+    "qtd_aprovados": {
+      "$cond": [
+        {"$gt": [{"$size": "$notas"}, 0]},
+        {
+          "$size": {
+            "$filter": {
+              "input": "$notas",
+              "as": "n",
+              "cond": {"$gte": ["$$n", 5]}
+            }
+          }
+        },
+        null
+      ]
+    },
+    "qtd_reprovados": {
+      "$cond": [
+        {"$gt": [{"$size": "$notas"}, 0]},
+        {
+          "$size": {
+            "$filter": {
+              "input": "$notas",
+              "as": "n",
+              "cond": {"$lt": ["$$n", 5]}
+            }
+          }
+        },
+        null
+      ]
+    }
+  }
+}</json_query>
+    <query_is_pipeline>Y</query_is_pipeline>
+    <output_json>N</output_json>
+    <mongo_fields>
+      <mongo_field>
+        <field_name>nome</field_name>
+        <field_path>$.nome</field_path>
+        <field_type>String</field_type>
+      </mongo_field>
+      <mongo_field>
+        <field_name>cod_disc</field_name>
+        <field_path>$.cod_disc</field_path>
+        <field_type>String</field_type>
+      </mongo_field>
+      <mongo_field>
+        <field_name>cod_depto</field_name>
+        <field_path>$.cod_depto</field_path>
+        <field_type>String</field_type>
+      </mongo_field>
+      <mongo_field>
+        <field_name>ano</field_name>
+        <field_path>$.ano</field_path>
+        <field_type>Integer</field_type>
+      </mongo_field>
+      <mongo_field>
+        <field_name>periodo</field_name>
+        <field_path>$.periodo</field_path>
+        <field_type>Integer</field_type>
+      </mongo_field>
+      <mongo_field>
+        <field_name>qtd_matriculados</field_name>
+        <field_path>$.qtd_matriculados</field_path>
+        <field_type>Integer</field_type>
+      </mongo_field>
+      <mongo_field>
+        <field_name>media_notas</field_name>
+        <field_path>$.media_notas</field_path>
+        <field_type>BigNumber</field_type>
+      </mongo_field>
+      <mongo_field>
+        <field_name>qtd_aprovados</field_name>
+        <field_path>$.qtd_aprovados</field_path>
+        <field_type>Integer</field_type>
+      </mongo_field>
+      <mongo_field>
+        <field_name>qtd_reprovados</field_name>
+        <field_path>$.qtd_reprovados</field_path>
+        <field_type>Integer</field_type>
+      </mongo_field>
+      <mongo_field>
+        <field_name>id_professor</field_name>
+        <field_path>$.id_professor</field_path>
+        <field_type>String</field_type>
+      </mongo_field>
+    </mongo_fields>
+    <execute_for_each_row>N</execute_for_each_row>
+    <connection>Atlas_Universidade</connection>
+    <collection>turmas</collection>
+    <distribute>Y</distribute>
+    <copies>1</copies>
+    <GUI>
+      <xloc>432</xloc>
+      <yloc>96</yloc>
+    </GUI>
+    <partitioning>
+      <method>none</method>
+      <schema_name/>
+    </partitioning>
+    <attributes/>
+  </transform>
+  <transform>
+    <type>ScriptValueMod</type>
+    <name>JavaScript</name>
+    <jsScripts>
+      <jsScript>
+        <jsScript_type>0</jsScript_type>
+        <jsScript_name>Script 1</jsScript_name>
+        <jsScript_script>var nome_normalizado = nome == null
+    ? ""
+    : String(nome).trim().toUpperCase().replace(/\s+/g, " ");</jsScript_script>
+      </jsScript>
+    </jsScripts>
+    <fields>
+      <field>
+        <name>nome_normalizado</name>
+        <rename>nome_normalizado</rename>
+        <type>String</type>
+        <length>255</length>
+        <precision>-1</precision>
+        <replace>N</replace>
+      </field>
+    </fields>
+    <optimizationLevel>-1</optimizationLevel>
+    <languageVersion>ES6</languageVersion>
+    <distribute>Y</distribute>
+    <copies>1</copies>
+    <GUI>
+      <xloc>400</xloc>
+      <yloc>544</yloc>
+    </GUI>
+    <partitioning>
+      <method>none</method>
+      <schema_name/>
+    </partitioning>
+    <attributes/>
+  </transform>
+  <transform>
+    <type>DBLookup</type>
+    <name>Database professor CSV</name>
+    <connection>postgres_dw</connection>
+    <cache>Y</cache>
+    <cache_size>0</cache_size>
+    <cache_load_all>Y</cache_load_all>
+    <lookup>
+      <schema>dw</schema>
+      <table>v_professor_csv_unico</table>
+      <key>
+        <name>nome_normalizado</name>
+        <name2/>
+        <condition>=</condition>
+        <field>nome_normalizado</field>
+      </key>
+      <value>
+        <name>id_professor</name>
+        <rename>id_professor_csv</rename>
+        <default>	N/I</default>
+        <type>String</type>
+        <trim_type>none</trim_type>
+      </value>
+      <orderby/>
+      <fail_on_multiple>N</fail_on_multiple>
+      <eat_row_on_failure>N</eat_row_on_failure>
+    </lookup>
+    <distribute>Y</distribute>
+    <copies>1</copies>
+    <GUI>
+      <xloc>400</xloc>
+      <yloc>448</yloc>
+    </GUI>
+    <partitioning>
+      <method>none</method>
+      <schema_name/>
+    </partitioning>
+    <attributes/>
+  </transform>
+  <transform>
+    <type>SelectValues</type>
+    <name>Select values CSV final</name>
+    <fields>
+      <field>
+        <name>nome</name>
+        <rename/>
+        <length>-2</length>
+        <precision>-2</precision>
+      </field>
+      <field>
+        <name>cod_disc</name>
+        <rename/>
+        <length>-2</length>
+        <precision>-2</precision>
+      </field>
+      <field>
+        <name>cod_depto</name>
+        <rename/>
+        <length>-2</length>
+        <precision>-2</precision>
+      </field>
+      <field>
+        <name>ano</name>
+        <rename/>
+        <length>-2</length>
+        <precision>-2</precision>
+      </field>
+      <field>
+        <name>periodo</name>
+        <rename/>
+        <length>-2</length>
+        <precision>-2</precision>
+      </field>
+      <field>
+        <name>qtd_matriculados</name>
+        <rename/>
+        <length>-2</length>
+        <precision>-2</precision>
+      </field>
+      <field>
+        <name>media_notas</name>
+        <rename/>
+        <length>-2</length>
+        <precision>-2</precision>
+      </field>
+      <field>
+        <name>qtd_aprovados</name>
+        <rename/>
+        <length>-2</length>
+        <precision>-2</precision>
+      </field>
+      <field>
+        <name>qtd_reprovados</name>
+        <rename/>
+        <length>-2</length>
+        <precision>-2</precision>
+      </field>
+      <field>
+        <name>id_professor_csv</name>
+        <rename>id_professor</rename>
+        <length>-2</length>
+        <precision>-2</precision>
+      </field>
+      <select_unspecified>N</select_unspecified>
+    </fields>
+    <distribute>Y</distribute>
+    <copies>1</copies>
+    <GUI>
       <xloc>416</xloc>
-      <yloc>528</yloc>
+      <yloc>368</yloc>
     </GUI>
     <partitioning>
       <method>none</method>
@@ -2512,7 +3061,27 @@ LEFT JOIN metricas_turma m ON t.id_turma = m.id_turma;</sql>
       <enabled>Y</enabled>
     </hop>
     <hop>
+      <from>MongoDB input</from>
+      <to>Dummy (do nothing)</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
       <from>Select values 2</from>
+      <to>JavaScript</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>JavaScript</from>
+      <to>Database professor CSV</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Database professor CSV</from>
+      <to>Select values CSV final</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Select values CSV final</from>
       <to>Dummy (do nothing)</to>
       <enabled>Y</enabled>
     </hop>

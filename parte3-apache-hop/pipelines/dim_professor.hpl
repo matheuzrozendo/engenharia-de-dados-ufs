@@ -11,7 +11,7 @@
     <created_user>-</created_user>
     <modified_user>-</modified_user>
     <created_date>2026/11/20 16:10:24.231</created_date>
-    <modified_date>2026/11/28 14:43:35.613</modified_date>
+    <modified_date>2026/11/29 20:27:40.869</modified_date>
     <created_hop_version/>
     <modified_hop_version>2.20.0</modified_hop_version>
   </info>
@@ -74,6 +74,12 @@ LEFT JOIN universidade_completa.departamento d ON p.departamento = d.cod_depto;<
       <field>
         <name>departamento_lotacao</name>
         <rename/>
+        <length>-2</length>
+        <precision>-2</precision>
+      </field>
+      <field>
+        <name>mat_professor</name>
+        <rename>id_professor</rename>
         <length>-2</length>
         <precision>-2</precision>
       </field>
@@ -148,7 +154,7 @@ LEFT JOIN universidade_completa.departamento d ON p.departamento = d.cod_depto;<
     <distribute>Y</distribute>
     <copies>1</copies>
     <GUI>
-      <xloc>672</xloc>
+      <xloc>704</xloc>
       <yloc>512</yloc>
     </GUI>
     <partitioning>
@@ -217,7 +223,7 @@ LEFT JOIN universidade_completa.departamento d ON p.departamento = d.cod_depto;<
     <distribute>Y</distribute>
     <copies>1</copies>
     <GUI>
-      <xloc>800</xloc>
+      <xloc>864</xloc>
       <yloc>512</yloc>
     </GUI>
     <partitioning>
@@ -231,7 +237,7 @@ LEFT JOIN universidade_completa.departamento d ON p.departamento = d.cod_depto;<
     <name>Sort rows</name>
     <fields>
       <field>
-        <name>nome</name>
+        <name>id_professor</name>
         <ascending>Y</ascending>
         <case_sensitive>N</case_sensitive>
         <collator_enabled>N</collator_enabled>
@@ -249,7 +255,7 @@ LEFT JOIN universidade_completa.departamento d ON p.departamento = d.cod_depto;<
     <distribute>Y</distribute>
     <copies>1</copies>
     <GUI>
-      <xloc>912</xloc>
+      <xloc>976</xloc>
       <yloc>512</yloc>
     </GUI>
     <partitioning>
@@ -265,7 +271,7 @@ LEFT JOIN universidade_completa.departamento d ON p.departamento = d.cod_depto;<
     <count_field/>
     <fields>
       <field>
-        <name>nome</name>
+        <name>id_professor</name>
         <case_insensitive>Y</case_insensitive>
       </field>
     </fields>
@@ -274,7 +280,7 @@ LEFT JOIN universidade_completa.departamento d ON p.departamento = d.cod_depto;<
     <distribute>Y</distribute>
     <copies>1</copies>
     <GUI>
-      <xloc>1024</xloc>
+      <xloc>1072</xloc>
       <yloc>512</yloc>
     </GUI>
     <partitioning>
@@ -292,8 +298,8 @@ LEFT JOIN universidade_completa.departamento d ON p.departamento = d.cod_depto;<
     <update>Y</update>
     <fields>
       <key>
-        <name>nome</name>
-        <lookup>nome</lookup>
+        <name>id_professor</name>
+        <lookup>id_professor</lookup>
       </key>
       <date>
         <name/>
@@ -303,22 +309,27 @@ LEFT JOIN universidade_completa.departamento d ON p.departamento = d.cod_depto;<
       <field>
         <name>departamento_lotacao</name>
         <lookup>departamento_lotacao</lookup>
-        <update>Insert</update>
+        <update>Update</update>
       </field>
       <field>
         <name>formacao</name>
         <lookup>formacao</lookup>
-        <update>Insert</update>
+        <update>Update</update>
       </field>
       <field>
         <name>tipo_jornada_trabalho</name>
         <lookup>tipo_jornada_trabalho</lookup>
-        <update>Insert</update>
+        <update>Update</update>
+      </field>
+      <field>
+        <name>nome</name>
+        <lookup>nome</lookup>
+        <update>Update</update>
       </field>
       <return>
         <name>sk_professor</name>
         <rename/>
-        <creation_method>field</creation_method>
+        <creation_method>tablemax</creation_method>
         <version>version</version>
       </return>
     </fields>
@@ -468,7 +479,7 @@ LEFT JOIN universidade_completa.departamento d ON p.departamento = d.cod_depto;<
     <distribute>Y</distribute>
     <copies>1</copies>
     <GUI>
-      <xloc>32</xloc>
+      <xloc>64</xloc>
       <yloc>512</yloc>
     </GUI>
     <partitioning>
@@ -505,12 +516,18 @@ LEFT JOIN universidade_completa.departamento d ON p.departamento = d.cod_depto;<
         <length>-2</length>
         <precision>-2</precision>
       </field>
+      <field>
+        <name>id_professor</name>
+        <rename/>
+        <length>-2</length>
+        <precision>-2</precision>
+      </field>
       <select_unspecified>N</select_unspecified>
     </fields>
     <distribute>Y</distribute>
     <copies>1</copies>
     <GUI>
-      <xloc>496</xloc>
+      <xloc>576</xloc>
       <yloc>512</yloc>
     </GUI>
     <partitioning>
@@ -535,7 +552,7 @@ LEFT JOIN universidade_completa.departamento d ON p.departamento = d.cod_depto;<
     <distribute>Y</distribute>
     <copies>1</copies>
     <GUI>
-      <xloc>272</xloc>
+      <xloc>256</xloc>
       <yloc>512</yloc>
     </GUI>
     <partitioning>
@@ -567,7 +584,7 @@ LEFT JOIN universidade_completa.departamento d ON p.departamento = d.cod_depto;<
     <distribute>Y</distribute>
     <copies>1</copies>
     <GUI>
-      <xloc>368</xloc>
+      <xloc>352</xloc>
       <yloc>512</yloc>
     </GUI>
     <partitioning>
@@ -614,27 +631,83 @@ LEFT JOIN universidade_completa.departamento d ON p.departamento = d.cod_depto;<
     <attributes/>
   </transform>
   <transform>
-    <type>Sequence</type>
-    <name>Add sequence</name>
-    <valuename>sk_professor_gerada</valuename>
-    <use_database>N</use_database>
-    <connection/>
-    <schema/>
-    <seqname>SEQ_</seqname>
-    <use_counter>Y</use_counter>
-    <counter_name/>
-    <start_at>1</start_at>
-    <increment_by>1</increment_by>
-    <max_value>999999999</max_value>
-    <configuration_transform/>
-    <start_field/>
-    <end_field/>
-    <increment_field/>
+    <type>MongoDbInput</type>
+    <name>MongoDB input</name>
+    <json_field_name>json</json_field_name>
+    <fields_name/>
+    <json_query>{
+  "$lookup": {
+    "from": "usuarios",
+    "localField": "cpf",
+    "foreignField": "_id",
+    "as": "usuario"
+  }
+},
+{
+  "$lookup": {
+    "from": "departamentos",
+    "localField": "departamento",
+    "foreignField": "_id",
+    "as": "depto"
+  }
+},
+{
+  "$project": {
+    "_id": 0,
+    "id_professor": "$_id",
+    "nome": {
+      "$ifNull": [
+        {"$arrayElemAt": ["$usuario.nome", 0]},
+        null
+      ]
+    },
+    "formacao": 1,
+    "tipo_jornada_trabalho": 1,
+    "departamento_lotacao": {
+      "$ifNull": [
+        {"$arrayElemAt": ["$depto.nome", 0]},
+        null
+      ]
+    }
+  }
+}</json_query>
+    <query_is_pipeline>Y</query_is_pipeline>
+    <output_json>N</output_json>
+    <mongo_fields>
+      <mongo_field>
+        <field_name>nome</field_name>
+        <field_path>$.nome</field_path>
+        <field_type>String</field_type>
+      </mongo_field>
+      <mongo_field>
+        <field_name>formacao</field_name>
+        <field_path>$.formacao</field_path>
+        <field_type>String</field_type>
+      </mongo_field>
+      <mongo_field>
+        <field_name>tipo_jornada_trabalho</field_name>
+        <field_path>$.tipo_jornada_trabalho</field_path>
+        <field_type>String</field_type>
+      </mongo_field>
+      <mongo_field>
+        <field_name>departamento_lotacao</field_name>
+        <field_path>$.departamento_lotacao</field_path>
+        <field_type>String</field_type>
+      </mongo_field>
+      <mongo_field>
+        <field_name>id_professor</field_name>
+        <field_path>$.id_professor</field_path>
+        <field_type>String</field_type>
+      </mongo_field>
+    </mongo_fields>
+    <execute_for_each_row>N</execute_for_each_row>
+    <connection>Atlas_Universidade</connection>
+    <collection>professores</collection>
     <distribute>Y</distribute>
     <copies>1</copies>
     <GUI>
-      <xloc>1136</xloc>
-      <yloc>512</yloc>
+      <xloc>672</xloc>
+      <yloc>800</yloc>
     </GUI>
     <partitioning>
       <method>none</method>
@@ -643,122 +716,42 @@ LEFT JOIN universidade_completa.departamento d ON p.departamento = d.cod_depto;<
     <attributes/>
   </transform>
   <transform>
-    <type>Constant</type>
-    <name>Add constants 2</name>
+    <type>ScriptValueMod</type>
+    <name>JavaScript</name>
+    <jsScripts>
+      <jsScript>
+        <jsScript_type>0</jsScript_type>
+        <jsScript_name>Script 1</jsScript_name>
+        <jsScript_script>var nome_normalizado = nome == null
+    ? ""
+    : String(nome).trim().toUpperCase().replace(/\s+/g, " ");
+
+var siape_normalizado = siape == null
+    ? ""
+    : String(siape).trim();
+
+var id_professor = "CSV:" + siape_normalizado
+    + ":" + nome_normalizado;
+
+</jsScript_script>
+      </jsScript>
+    </jsScripts>
     <fields>
       <field>
-        <currency/>
-        <decimal/>
-        <group/>
-        <nullif>1</nullif>
-        <name>version</name>
-        <type>Integer</type>
-        <format/>
-        <length>-1</length>
+        <name>id_professor</name>
+        <rename>id_professor</rename>
+        <type>String</type>
+        <length>255</length>
         <precision>-1</precision>
-        <set_empty_string>N</set_empty_string>
-      </field>
-      <field>
-        <currency/>
-        <decimal/>
-        <group/>
-        <nullif>1900-01-01 00:00:00</nullif>
-        <name>date_from</name>
-        <type>Timestamp</type>
-        <format>yyyy-MM-dd HH:mm:ss</format>
-        <length>-1</length>
-        <precision>-1</precision>
-        <set_empty_string>N</set_empty_string>
-      </field>
-      <field>
-        <currency/>
-        <decimal/>
-        <group/>
-        <nullif>2199-12-31 23:59:59.999</nullif>
-        <name>date_to</name>
-        <type>Timestamp</type>
-        <format>yyyy-MM-dd HH:mm:ss.SSS</format>
-        <length>-1</length>
-        <precision>-1</precision>
-        <set_empty_string>N</set_empty_string>
+        <replace>N</replace>
       </field>
     </fields>
+    <optimizationLevel>-1</optimizationLevel>
+    <languageVersion>ES6</languageVersion>
     <distribute>Y</distribute>
     <copies>1</copies>
     <GUI>
-      <xloc>1248</xloc>
-      <yloc>512</yloc>
-    </GUI>
-    <partitioning>
-      <method>none</method>
-      <schema_name/>
-    </partitioning>
-    <attributes/>
-  </transform>
-  <transform>
-    <type>TableOutput</type>
-    <name>Table output</name>
-    <connection>postgres_dw</connection>
-    <schema>dw</schema>
-    <table>dim_professor</table>
-    <commit>5000</commit>
-    <truncate>N</truncate>
-    <only_when_have_rows>N</only_when_have_rows>
-    <ignore_errors>N</ignore_errors>
-    <use_batch>Y</use_batch>
-    <partitioning_enabled>N</partitioning_enabled>
-    <partitioning_field/>
-    <partitioning_daily>N</partitioning_daily>
-    <partitioning_monthly>Y</partitioning_monthly>
-    <tablename_in_field>N</tablename_in_field>
-    <tablename_field/>
-    <tablename_in_table>Y</tablename_in_table>
-    <return_keys>N</return_keys>
-    <return_field/>
-    <specify_fields>Y</specify_fields>
-    <auto_update_table_structure>N</auto_update_table_structure>
-    <always_drop_and_recreate>N</always_drop_and_recreate>
-    <add_columns>N</add_columns>
-    <drop_columns>N</drop_columns>
-    <change_column_types>N</change_column_types>
-    <fields>
-      <field>
-        <stream_name>nome</stream_name>
-        <column_name>nome</column_name>
-      </field>
-      <field>
-        <stream_name>formacao</stream_name>
-        <column_name>formacao</column_name>
-      </field>
-      <field>
-        <stream_name>tipo_jornada_trabalho</stream_name>
-        <column_name>tipo_jornada_trabalho</column_name>
-      </field>
-      <field>
-        <stream_name>departamento_lotacao</stream_name>
-        <column_name>departamento_lotacao</column_name>
-      </field>
-      <field>
-        <stream_name>sk_professor_gerada</stream_name>
-        <column_name>sk_professor</column_name>
-      </field>
-      <field>
-        <stream_name>version</stream_name>
-        <column_name>version</column_name>
-      </field>
-      <field>
-        <stream_name>date_from</stream_name>
-        <column_name>date_from</column_name>
-      </field>
-      <field>
-        <stream_name>date_to</stream_name>
-        <column_name>date_to</column_name>
-      </field>
-    </fields>
-    <distribute>Y</distribute>
-    <copies>1</copies>
-    <GUI>
-      <xloc>1376</xloc>
+      <xloc>464</xloc>
       <yloc>512</yloc>
     </GUI>
     <partitioning>
@@ -819,28 +812,28 @@ LEFT JOIN universidade_completa.departamento d ON p.departamento = d.cod_depto;<
       <enabled>Y</enabled>
     </hop>
     <hop>
-      <from>Sort rows 3</from>
-      <to>Select values 2</to>
-      <enabled>Y</enabled>
-    </hop>
-    <hop>
       <from>Select values 2</from>
       <to>Dummy (do nothing)</to>
       <enabled>Y</enabled>
     </hop>
     <hop>
+      <from>MongoDB input</from>
+      <to>Dummy (do nothing)</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Sort rows 3</from>
+      <to>JavaScript</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>JavaScript</from>
+      <to>Select values 2</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
       <from>Unique rows</from>
-      <to>Add sequence</to>
-      <enabled>Y</enabled>
-    </hop>
-    <hop>
-      <from>Add sequence</from>
-      <to>Add constants 2</to>
-      <enabled>Y</enabled>
-    </hop>
-    <hop>
-      <from>Add constants 2</from>
-      <to>Table output</to>
+      <to>Dimension lookup/update</to>
       <enabled>Y</enabled>
     </hop>
   </order>

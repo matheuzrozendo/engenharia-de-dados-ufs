@@ -11,7 +11,7 @@
     <created_user>-</created_user>
     <modified_user>-</modified_user>
     <created_date>2026/11/20 16:10:17.919</created_date>
-    <modified_date>2026/11/28 15:50:26.082</modified_date>
+    <modified_date>2026/11/29 19:27:31.512</modified_date>
     <created_hop_version/>
     <modified_hop_version>2.20.0</modified_hop_version>
   </info>
@@ -373,12 +373,12 @@ FROM universidade_completa.departamento;</sql>
       <field>
         <name>nome</name>
         <lookup>nome</lookup>
-        <update>Insert</update>
+        <update>Update</update>
       </field>
       <return>
         <name>sk_departamento</name>
         <rename/>
-        <creation_method>field</creation_method>
+        <creation_method>tablemax</creation_method>
         <version>version</version>
       </return>
     </fields>
@@ -397,8 +397,8 @@ FROM universidade_completa.departamento;</sql>
     <distribute>Y</distribute>
     <copies>1</copies>
     <GUI>
-      <xloc>1264</xloc>
-      <yloc>96</yloc>
+      <xloc>1120</xloc>
+      <yloc>352</yloc>
     </GUI>
     <partitioning>
       <method>none</method>
@@ -432,98 +432,7 @@ FROM universidade_completa.departamento;</sql>
     <distribute>Y</distribute>
     <copies>1</copies>
     <GUI>
-      <xloc>96</xloc>
-      <yloc>544</yloc>
-    </GUI>
-    <partitioning>
-      <method>none</method>
-      <schema_name/>
-    </partitioning>
-    <attributes/>
-  </transform>
-  <transform>
-    <type>SortRows</type>
-    <name>Sort rows 2</name>
-    <fields>
-      <field>
-        <name>codigo</name>
-        <ascending>Y</ascending>
-        <case_sensitive>N</case_sensitive>
-        <collator_enabled>N</collator_enabled>
-        <collator_strength>0</collator_strength>
-        <presorted>N</presorted>
-      </field>
-    </fields>
-    <directory>${java.io.tmpdir}</directory>
-    <sort_prefix>out</sort_prefix>
-    <sort_size>1000000</sort_size>
-    <free_memory/>
-    <unique_rows>N</unique_rows>
-    <compress>N</compress>
-    <compress_variables/>
-    <distribute>Y</distribute>
-    <copies>1</copies>
-    <GUI>
-      <xloc>192</xloc>
-      <yloc>544</yloc>
-    </GUI>
-    <partitioning>
-      <method>none</method>
-      <schema_name/>
-    </partitioning>
-    <attributes/>
-  </transform>
-  <transform>
-    <type>Sequence</type>
-    <name>Add sequence</name>
-    <valuename>sk_departamento_gerada</valuename>
-    <use_database>N</use_database>
-    <connection/>
-    <schema/>
-    <seqname>SEQ_</seqname>
-    <use_counter>Y</use_counter>
-    <counter_name/>
-    <start_at>1</start_at>
-    <increment_by>1</increment_by>
-    <max_value>999999999</max_value>
-    <configuration_transform/>
-    <start_field/>
-    <end_field/>
-    <increment_field/>
-    <distribute>Y</distribute>
-    <copies>1</copies>
-    <GUI>
-      <xloc>288</xloc>
-      <yloc>544</yloc>
-    </GUI>
-    <partitioning>
-      <method>none</method>
-      <schema_name/>
-    </partitioning>
-    <attributes/>
-  </transform>
-  <transform>
-    <type>SelectValues</type>
-    <name>Select values 4</name>
-    <fields>
-      <field>
-        <name>codigo</name>
-        <rename/>
-        <length>-2</length>
-        <precision>-2</precision>
-      </field>
-      <field>
-        <name>nome</name>
-        <rename/>
-        <length>-2</length>
-        <precision>-2</precision>
-      </field>
-      <select_unspecified>N</select_unspecified>
-    </fields>
-    <distribute>Y</distribute>
-    <copies>1</copies>
-    <GUI>
-      <xloc>384</xloc>
+      <xloc>592</xloc>
       <yloc>544</yloc>
     </GUI>
     <partitioning>
@@ -681,152 +590,6 @@ FROM universidade_completa.departamento;</sql>
     </partitioning>
     <attributes/>
   </transform>
-  <transform>
-    <type>Sequence</type>
-    <name>Add sequence 3</name>
-    <valuename>sk_departamento_gerada</valuename>
-    <use_database>N</use_database>
-    <connection/>
-    <schema/>
-    <seqname>SEQ_</seqname>
-    <use_counter>Y</use_counter>
-    <counter_name>departamento_sk</counter_name>
-    <start_at>1</start_at>
-    <increment_by>1</increment_by>
-    <max_value>999999999</max_value>
-    <configuration_transform/>
-    <start_field/>
-    <end_field/>
-    <increment_field/>
-    <distribute>Y</distribute>
-    <copies>1</copies>
-    <GUI>
-      <xloc>1008</xloc>
-      <yloc>352</yloc>
-    </GUI>
-    <partitioning>
-      <method>none</method>
-      <schema_name/>
-    </partitioning>
-    <attributes/>
-  </transform>
-  <transform>
-    <type>Constant</type>
-    <name>Add constants</name>
-    <fields>
-      <field>
-        <currency/>
-        <decimal/>
-        <group/>
-        <nullif>1</nullif>
-        <name>version</name>
-        <type>Integer</type>
-        <format/>
-        <length>-1</length>
-        <precision>-1</precision>
-        <set_empty_string>N</set_empty_string>
-      </field>
-      <field>
-        <currency/>
-        <decimal/>
-        <group/>
-        <nullif>1900-01-01 00:00:00</nullif>
-        <name>date_from</name>
-        <type>Timestamp</type>
-        <format>yyyy-MM-dd HH:mm:ss</format>
-        <length>-1</length>
-        <precision>-1</precision>
-        <set_empty_string>N</set_empty_string>
-      </field>
-      <field>
-        <currency/>
-        <decimal/>
-        <group/>
-        <nullif>2199-12-31 23:59:59.999</nullif>
-        <name>date_to</name>
-        <type>Timestamp</type>
-        <format>yyyy-MM-dd HH:mm:ss.SSS</format>
-        <length>-1</length>
-        <precision>-1</precision>
-        <set_empty_string>N</set_empty_string>
-      </field>
-    </fields>
-    <distribute>Y</distribute>
-    <copies>1</copies>
-    <GUI>
-      <xloc>1152</xloc>
-      <yloc>352</yloc>
-    </GUI>
-    <partitioning>
-      <method>none</method>
-      <schema_name/>
-    </partitioning>
-    <attributes/>
-  </transform>
-  <transform>
-    <type>TableOutput</type>
-    <name>Table output</name>
-    <connection>postgres_dw</connection>
-    <schema>dw</schema>
-    <table>dim_departamento</table>
-    <commit>5000</commit>
-    <truncate>N</truncate>
-    <only_when_have_rows>N</only_when_have_rows>
-    <ignore_errors>N</ignore_errors>
-    <use_batch>Y</use_batch>
-    <partitioning_enabled>N</partitioning_enabled>
-    <partitioning_field/>
-    <partitioning_daily>N</partitioning_daily>
-    <partitioning_monthly>Y</partitioning_monthly>
-    <tablename_in_field>N</tablename_in_field>
-    <tablename_field/>
-    <tablename_in_table>Y</tablename_in_table>
-    <return_keys>N</return_keys>
-    <return_field/>
-    <specify_fields>Y</specify_fields>
-    <auto_update_table_structure>N</auto_update_table_structure>
-    <always_drop_and_recreate>N</always_drop_and_recreate>
-    <add_columns>N</add_columns>
-    <drop_columns>N</drop_columns>
-    <change_column_types>N</change_column_types>
-    <fields>
-      <field>
-        <stream_name>codigo</stream_name>
-        <column_name>codigo</column_name>
-      </field>
-      <field>
-        <stream_name>nome</stream_name>
-        <column_name>nome</column_name>
-      </field>
-      <field>
-        <stream_name>sk_departamento_gerada</stream_name>
-        <column_name>sk_departamento</column_name>
-      </field>
-      <field>
-        <stream_name>version</stream_name>
-        <column_name>version</column_name>
-      </field>
-      <field>
-        <stream_name>date_from</stream_name>
-        <column_name>date_from</column_name>
-      </field>
-      <field>
-        <stream_name>date_to</stream_name>
-        <column_name>date_to</column_name>
-      </field>
-    </fields>
-    <distribute>Y</distribute>
-    <copies>1</copies>
-    <GUI>
-      <xloc>1264</xloc>
-      <yloc>352</yloc>
-    </GUI>
-    <partitioning>
-      <method>none</method>
-      <schema_name/>
-    </partitioning>
-    <attributes/>
-  </transform>
   <order>
     <hop>
       <from>Table input</from>
@@ -854,26 +617,6 @@ FROM universidade_completa.departamento;</sql>
       <enabled>Y</enabled>
     </hop>
     <hop>
-      <from>MongoDB input</from>
-      <to>Sort rows 2</to>
-      <enabled>N</enabled>
-    </hop>
-    <hop>
-      <from>Sort rows 2</from>
-      <to>Add sequence</to>
-      <enabled>N</enabled>
-    </hop>
-    <hop>
-      <from>Add sequence</from>
-      <to>Select values 4</to>
-      <enabled>N</enabled>
-    </hop>
-    <hop>
-      <from>Select values 4</from>
-      <to>junta</to>
-      <enabled>N</enabled>
-    </hop>
-    <hop>
       <from>Add sequence 2</from>
       <to>Select values 2</to>
       <enabled>Y</enabled>
@@ -899,18 +642,13 @@ FROM universidade_completa.departamento;</sql>
       <enabled>Y</enabled>
     </hop>
     <hop>
+      <from>MongoDB input</from>
+      <to>junta</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
       <from>Unique rows</from>
-      <to>Add sequence 3</to>
-      <enabled>Y</enabled>
-    </hop>
-    <hop>
-      <from>Add sequence 3</from>
-      <to>Add constants</to>
-      <enabled>Y</enabled>
-    </hop>
-    <hop>
-      <from>Add constants</from>
-      <to>Table output</to>
+      <to>Dimension lookup/update</to>
       <enabled>Y</enabled>
     </hop>
   </order>

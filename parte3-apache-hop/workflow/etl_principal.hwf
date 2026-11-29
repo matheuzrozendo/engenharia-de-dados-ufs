@@ -5,7 +5,7 @@
   <created_user>-</created_user>
   <modified_user>-</modified_user>
   <created_date>2026/11/20 16:09:37.890</created_date>
-  <modified_date>2026/11/23 12:39:15.385</modified_date>
+  <modified_date>2026/11/29 19:17:16.648</modified_date>
   <created_hop_version/>
   <modified_hop_version>2.20.0</modified_hop_version>
   <parameters/>
@@ -142,7 +142,7 @@
       <attributes_hac/>
     </action>
     <action>
-      <filename>${PROJECT_HOME}/pipelines/fato_turma.hpl</filename>
+      <filename>${PROJECT_HOME}/pipelines/fato_turma_final.hpl</filename>
       <params_from_previous>N</params_from_previous>
       <exec_per_row>N</exec_per_row>
       <clear_rows>N</clear_rows>
@@ -174,7 +174,76 @@
       <description/>
       <type>SUCCESS</type>
       <attributes/>
-      <xloc>768</xloc>
+      <xloc>928</xloc>
+      <yloc>272</yloc>
+      <parallel>N</parallel>
+      <attributes_hac/>
+    </action>
+    <action>
+      <sql>DO $$
+BEGIN
+    LOCK TABLE dw.stg_fato_turma_carga IN SHARE MODE NOWAIT;
+    LOCK TABLE dw.fato_turma IN SHARE ROW EXCLUSIVE MODE NOWAIT;
+
+    IF NOT EXISTS (
+        SELECT 1 FROM dw.stg_fato_turma_carga
+    ) THEN
+        RAISE EXCEPTION 'Staging vazio. Carga cancelada.';
+    END IF;
+
+    IF EXISTS (
+        SELECT 1
+        FROM dw.stg_fato_turma_carga f
+        LEFT JOIN dw.dim_professor p
+            ON f.sk_professor = p.sk_professor
+        LEFT JOIN dw.dim_disciplina d
+            ON f.sk_disciplina = d.sk_disciplina
+        LEFT JOIN dw.dim_departamento dep
+            ON f.sk_departamento = dep.sk_departamento
+        LEFT JOIN dw.dim_semestre s
+            ON f.sk_semestre = s.sk_semestre
+        WHERE p.sk_professor IS NULL
+           OR d.sk_disciplina IS NULL
+           OR dep.sk_departamento IS NULL
+           OR s.sk_semestre IS NULL
+    ) THEN
+        RAISE EXCEPTION 'Chaves invalidas. Carga cancelada.';
+    END IF;
+
+    DELETE FROM dw.fato_turma;
+
+    INSERT INTO dw.fato_turma (
+        sk_professor,
+        sk_disciplina,
+        sk_departamento,
+        sk_semestre,
+        qtd_matriculados,
+        media_notas,
+        qtd_aprovados,
+        qtd_reprovados
+    )
+    SELECT
+        sk_professor,
+        sk_disciplina,
+        sk_departamento,
+        sk_semestre,
+        qtd_matriculados,
+        media_notas,
+        qtd_aprovados,
+        qtd_reprovados
+    FROM dw.stg_fato_turma_carga;
+END $$;</sql>
+      <connection>postgres_dw</connection>
+      <useVariableSubstitution>N</useVariableSubstitution>
+      <sqlfromfile>N</sqlfromfile>
+      <sqlfilename/>
+      <sqlfilename_encoding/>
+      <sendOneStatement>Y</sendOneStatement>
+      <name>Publicar fato turma</name>
+      <description/>
+      <type>SQL</type>
+      <attributes/>
+      <xloc>800</xloc>
       <yloc>272</yloc>
       <parallel>N</parallel>
       <attributes_hac/>
@@ -218,6 +287,13 @@
     </hop>
     <hop>
       <from>fato_turma</from>
+      <to>Publicar fato turma</to>
+      <evaluation>Y</evaluation>
+      <unconditional>N</unconditional>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Publicar fato turma</from>
       <to>Success</to>
       <evaluation>Y</evaluation>
       <unconditional>N</unconditional>
